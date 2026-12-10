@@ -81,7 +81,7 @@
    "trim_share": 0.0187,
    "observed_treated": 0.8693,
    "observed_control": 0.8858,
-   "truth_always_booked": -0.0235
+   "truth_always_booked": -0.0231
   },
   "sli": {
    "lo": -0.007,
@@ -90,7 +90,7 @@
    "trim_share": 0.0162,
    "observed_treated": 0.8715,
    "observed_control": 0.8858,
-   "truth_always_booked": -0.0116
+   "truth_always_booked": -0.0115
   },
   "rsa": {
    "lo": -0.0167,
@@ -99,7 +99,7 @@
    "trim_share": 0.0127,
    "observed_treated": 0.8746,
    "observed_control": 0.8858,
-   "truth_always_booked": -0.0131
+   "truth_always_booked": -0.013
   }
  },
  "elasticity": [

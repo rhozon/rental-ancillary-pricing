@@ -75,8 +75,12 @@ def tsls(df, y, x, instruments, fe=None, controls=(), cluster=None):
     return {"coef": float(b[0]), "se": float(np.sqrt(V[0, 0])), "first_stage_F": first_F, "n": len(d)}
 
 
-def rd_jump(x, y, cutoff, h, kernel="triangular"):
-    """Local linear jump of y at the cutoff, separate slopes on each side, robust SE."""
+def rd_jump(x, y, cutoff, h, kernel="triangular", controls=None, cluster=None):
+    """Local linear jump of y at the cutoff, separate slopes on each side.
+
+    Fixed bandwidth h, no bias correction. `controls` (an n x k array) enter linearly, to absorb a
+    jump in observed customer mix; `cluster` gives standard errors clustered by that label.
+    """
     x, y = np.asarray(x, float), np.asarray(y, float)
     r = x - cutoff
     k = np.abs(r) < h
@@ -84,10 +88,13 @@ def rd_jump(x, y, cutoff, h, kernel="triangular"):
     wts = (1 - np.abs(r) / h) if kernel == "triangular" else np.ones_like(r)
     d = (r >= 0).astype(float)
     X = np.column_stack([np.ones_like(r), d, r, d * r])
+    if controls is not None:
+        C = np.asarray(controls, float)[k]
+        X = np.column_stack([X, C - C.mean(axis=0)])
     sw = np.sqrt(wts)
     b, *_ = np.linalg.lstsq(X * sw[:, None], yy * sw, rcond=None)
     e = (yy - X @ b) * sw
-    V = _sandwich(X * sw[:, None], e)
+    V = _sandwich(X * sw[:, None], e, None if cluster is None else np.asarray(cluster)[k])
     return {"jump": float(b[1]), "se": float(np.sqrt(V[1, 1])), "n": int(k.sum())}
 
 
@@ -161,15 +168,25 @@ def ratio_bins(offers, addon, q=10):
     return b.groupby("bin", observed=True).agg(x=("x", "median"), take=(f"take_{addon}", "mean"), n=("x", "size")).reset_index(drop=True)
 
 
-def rd(offers, addon, h=0.05):
-    """Fuzzy regression discontinuity at the utilisation steps of the base-rate rule."""
+RD_CONTROLS = ("corporate_code", "log_lead", "length")
+
+
+def rd(offers, addon, h=0.05, controls=False):
+    """Fuzzy regression discontinuity at the utilisation steps of the base-rate rule.
+
+    Standard errors cluster by store. With controls=True, corporate code, log lead time and
+    rental length enter the local regressions, absorbing the observed part of the jump in
+    customer mix above each step (the unobserved part, business versus leisure, stays).
+    """
     b = _booked(offers, "unpriced")
     b["lx"] = log_index(b, addon, BASIS[addon])
     b["y"] = b[f"take_{addon}"].astype(float)
+    b["log_lead"] = np.log1p(b["lead_days"])
+    C = b[list(RD_CONTROLS)].astype(float).to_numpy() if controls else None
     parts = []
     for c in STEPS:
-        jy = rd_jump(b["util_forecast"], b["y"], c, h)
-        jx = rd_jump(b["util_forecast"], b["lx"], c, h)
+        jy = rd_jump(b["util_forecast"], b["y"], c, h, controls=C, cluster=b["store_id"])
+        jx = rd_jump(b["util_forecast"], b["lx"], c, h, controls=C, cluster=b["store_id"])
         wald = jy["jump"] / jx["jump"]
         se = abs(jy["se"] / jx["jump"])
         near = (b["util_forecast"] - c).abs() < h
@@ -180,7 +197,7 @@ def rd(offers, addon, h=0.05):
     coef = float((w * p["wald"]).sum() / w.sum())
     se = float(np.sqrt(1 / w.sum()))
     mean = float((w * p["mean_take"]).sum() / w.sum())
-    return {**_el(coef, se, mean), "n": int(p["n"].sum()), "method": "rd", "parts": p}
+    return {**_el(coef, se, mean), "n": int(p["n"].sum()), "method": "rd_controls" if controls else "rd", "parts": p}
 
 
 def rd_balance(offers, h=0.05):
@@ -189,7 +206,7 @@ def rd_balance(offers, h=0.05):
     out = []
     for c in STEPS:
         for v in ("corporate_code", "lead_days", "length"):
-            r = rd_jump(b["util_forecast"], b[v].astype(float), c, h)
+            r = rd_jump(b["util_forecast"], b[v].astype(float), c, h, cluster=b["store_id"])
             out.append({"cutoff": c, "variable": v, "jump": r["jump"], "se": r["se"]})
     return pd.DataFrame(out)
 

@@ -32,25 +32,30 @@ Elasticity of the damage waiver's take rate with respect to its own price (truth
 | Method | Estimate | Truth on its sample |
 |---|---|---|
 | Naive regression on history | -1.30 (0.02) | -0.69 |
-| Discontinuity at utilisation steps | -0.75 (0.09) | -0.69 |
+| Discontinuity at utilisation steps | -0.72 (0.09) | -0.71 |
+| Same, with customer controls | -0.67 (0.09) | -0.71 |
 | Instrument: rental price index | -0.33 (0.27) | -0.69 |
-| Same, without spring 2024 | -0.73 (0.06) | -0.69 |
+| Same, without spring 2024 | -0.73 (0.06) | -0.72 |
 | Instrument: other stores' rates in the region | -1.53 (0.23) | -0.69 |
 | A/B test, six months | -0.70 (0.08) | -0.70 |
 
 - `anc/identify.py` (section 5.1): 368 thousand offers before the test carry one damage-waiver
   price per store and class (300 prices), but the price-to-rate ratio still moves from 0.26 to
   0.37 because the rate moves. The naive slope doubles the response: busy days raise the rate
-  and bring customers keener on cover. The discontinuity and the A/B test land on the truth; the
-  rental price index works only once an unannounced spring-2024 surge is left out, and other
-  stores' rates fail because they share the same demand. Customer mix also shifts a little at
-  the steps (more corporate codes above them), which the discontinuity has to live with.
+  and bring customers keener on cover. The A/B test lands on the truth. The discontinuity lands
+  close partly by luck: about 16% of the take jump at the steps is a shift in customer mix (more
+  corporate codes above them), and without it the discontinuity says about -0.58; customer
+  controls give -0.67. The rental price index works only once an unannounced spring-2024 surge is
+  left out (a window chosen knowing the surge; the pace alarm finds it from the data), and other
+  stores' rates fail because they share the same demand. The valid negative control is roadside
+  assistance, priced in dollars: its take still rises with the log rate (0.18).
 - `anc/thin.py` (section 5.2): store estimates from the test have a median standard error of
   0.71 against a true spread across stores of 0.16. Estimating each store alone misses by 0.93
   on average; pooling to the region or to one number misses by 0.17 to 0.20. With this test the
-  data cannot tell stores apart, and a store-level price would be noise. Public series cut the
-  weekly booking forecast error from 13.2% to 11.9%, mostly at large stores; small stores stay
-  near 30%, the floor set by their own randomness.
+  data cannot tell stores apart, and a store-level price would be noise. Public series known when the
+  forecast is made (checkpoint traffic a year earlier, the store's bad-weather rate for the
+  month) cut the weekly booking forecast error from 13.2% to 12.5%, mostly at large stores; small
+  stores stay near 30%, the floor set by their own randomness.
 
 - `anc/missing.py` (section 5.3): in the fully logged months the abandoned offers carry a higher
   add-on-to-rate index than the booked ones (0.74 against 0.70, z = 44), so the gap before March

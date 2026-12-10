@@ -32,12 +32,18 @@ def test_alarms_match_python():
     assert sc["falseAlarms"] == d["s6"]["pace"]["false_alarms"]
 
 
-def test_test_length_reproduces_the_observed_test():
-    d = json.loads(DATA.read_text(encoding="utf-8"))
-    p, e = d["s51"]["power"], d["experiment"]
-    days = node(f"R.daysToConclude({{se: {p['se_plain']}, days: {p['days']}, perDay: {e['offers_per_day']}, saved: {p['variance_saved']}}},"
-                f" {e['offers_per_day']}, {p['mde_plain']}, false)")
-    assert days == pytest.approx(p["days"], rel=0.01)  # inputs rounded to 4 decimals in the JSON
+def test_test_length_matches_the_textbook_formula():
+    # n = (z_{1-a/2} + z_{power})^2 * sigma^2 / mde^2, with sigma^2 = se^2 * n_ref from the test run
+    from scipy.stats import norm
+    se, days, per_day, mde, saved = 0.08, 184, 340.0, 0.2, 0.04
+    z = norm.ppf(0.975) + norm.ppf(0.80)
+    n = z ** 2 * se ** 2 * days * per_day / mde ** 2
+    js = node(f"R.daysToConclude({{se: {se}, days: {days}, perDay: {per_day}, saved: {saved}}}, {per_day / 2}, {mde}, false)")
+    assert js == pytest.approx(n / (per_day / 2), rel=0.002)
+    cup = node(f"R.daysToConclude({{se: {se}, days: {days}, perDay: {per_day}, saved: {saved}}}, {per_day}, {mde}, true)")
+    assert cup == pytest.approx(n / per_day * (1 - saved), rel=0.002)
+    sw = node(f"R.switchbackDays({{se: {se}, days: {days}, perDay: {per_day}, saved: {saved}}}, {per_day}, {mde}, 0.01, 40)")
+    assert sw == pytest.approx(n / per_day * (1 + 39 * 0.01), rel=0.002)
 
 
 def test_profit_curve_reading_hits_grid_points():

@@ -52,10 +52,20 @@ def test_lee_bounds_collapse_without_differential_attrition():
     assert b["naive"] == pytest.approx(-0.1, abs=0.04)
 
 
-def test_lee_bounds_contain_the_naive_difference(w):
-    b = missing.lee_ab(w["obs"]["offers"], "ldw")
-    assert b["lo"] <= b["naive"] <= b["hi"]
-    assert b["trim_share"] > 0
+def test_lee_bounds_contain_the_effect_on_the_always_observed():
+    # a higher price makes the least keen customers leave (monotone selection); among those who
+    # stay under both prices the effect is -0.05, while the naive difference is biased upward
+    rng = np.random.default_rng(6)
+    n = 200000
+    keen = rng.random(n)
+    d = rng.random(n) < 0.5
+    observed = keen > np.where(d, 0.25, 0.10)
+    y = (rng.random(n) < 0.2 + 0.5 * keen - 0.05 * d).astype(float)
+    df = pd.DataFrame({"d": d, "y": y, "obs": observed})
+    b = missing.lee_bounds(df, "d", "y", "obs")
+    assert b["naive"] > -0.05 + 0.02
+    assert b["lo"] <= -0.05 <= b["hi"]
+    assert b["trim_share"] == pytest.approx(0.15 / 0.90, abs=0.01)
 
 
 def test_total_elasticity_counts_lost_bookings(w):

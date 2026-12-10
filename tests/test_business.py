@@ -34,8 +34,16 @@ def test_claim_frequency_scales_with_rental_days(w):
 
 
 def test_true_region_multiplier_is_recovered_exactly(w):
-    rm = B.true_region_mult(w["sessions"], w["claims"], w["cfg"])
-    assert rm.between(0.5, 2.0).all() and len(rm) == w["sessions"]["region"].nunique()
+    # expected claims divided by class rate, length and season must leave one number per region:
+    # if the generator's claim model had any other driver, it would vary within a region
+    cfg, cl = w["cfg"], w["claims"]
+    s = w["sessions"].set_index("session_id").loc[cl["session_id"]]
+    rm = B.true_region_mult(w["sessions"], cl, cfg)
+    rows = s.reset_index()[["car_class", "pickup_date", "length", "region"]]
+    lam = B.true_cost(rows, cfg, rm) / (cfg["claims"]["severity_share"] *
+                                         np.array(cfg["classes"]["car_value"])[pd.Index(cfg["classes"]["names"]).get_indexer(rows["car_class"].astype(str))])
+    assert np.allclose(lam, cl["expected_claims"].to_numpy(), rtol=1e-9)
+    assert len(rm) == w["sessions"]["region"].nunique()
 
 
 def test_policies_respect_floor_and_cap(w):
@@ -47,11 +55,10 @@ def test_policies_respect_floor_and_cap(w):
     assert est.loc["Oracle optimum", "true_profit"] >= est["true_profit"].max() - 1e-9
 
 
-def test_ipw_value_of_control_price_matches_control_arm(w):
-    ab = B.ab_outcomes(w["obs"]["offers"], w["obs"]["claims"], w["cfg"])
-    v = B.ipw_value(ab, lambda d: np.ones(len(d)))
-    ctrl = ab.loc[ab["arm"] == "control", "y"].mean()
-    assert v["value"] == pytest.approx(ctrl, rel=0.02)
+def test_ipw_values_land_near_the_true_policy_values(w):
+    pers = B.personalise(w["obs"]["offers"], w["obs"]["claims"], w["sessions"], w["truth"], w["claims"], w["cfg"])
+    for r in pers["table"].itertuples():
+        assert abs(r.ipw_value - r.true_value) < 3 * r.ipw_se + 0.02 * abs(r.true_value)
 
 
 def test_booking_pace_flags_the_spring_2024_surge(w):

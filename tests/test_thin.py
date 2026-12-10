@@ -62,3 +62,13 @@ def test_public_variables_help_forecast_bookings(w):
     res = thin.demand_forecast(w["obs"]["offers"], w["obs"]["store_days"], w["obs"]["stores"], split="2025-09-01")
     every = res.loc[res["size"] == "all"].set_index("model")["wape"]
     assert every["store history + public series"] < every["store history only"]
+
+
+def test_forecast_does_not_read_same_day_weather(w):
+    # scrambling the test period's weather must not move the forecast: it is not known in advance
+    sd = w["obs"]["store_days"].copy()
+    late = pd.to_datetime(sd["date"]) >= "2025-09-01"
+    sd.loc[late, "bad_weather"] = ~sd.loc[late, "bad_weather"].astype(bool)
+    a = thin.demand_forecast(w["obs"]["offers"], w["obs"]["store_days"], w["obs"]["stores"], split="2025-09-01")
+    b = thin.demand_forecast(w["obs"]["offers"], sd, w["obs"]["stores"], split="2025-09-01")
+    assert np.allclose(a["wape"], b["wape"])

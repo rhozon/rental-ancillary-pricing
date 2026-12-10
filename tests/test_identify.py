@@ -90,10 +90,31 @@ def test_experiment_covers_the_truth(w):
 
 
 def test_negative_control_flags_confounding(w):
-    nc = identify.negative_control(w["obs"]["offers"], ["ldw", "rsa"])
-    # with the add-on price fixed, a higher base rate lowers the ldw ratio and raises take;
-    # rsa does not depend on the base rate, so any slope there is confounding by demand
-    assert nc.loc["ldw", "coef"] > nc.loc["rsa", "coef"]
+    # roadside assistance is priced in dollars: the base rate is not in its price index, so with
+    # its price fixed the base rate can only move its take through demand. A positive slope is
+    # confounding, and the generator puts it there (busy days bring buyers more willing to buy).
+    nc = identify.negative_control(w["obs"]["offers"], ["rsa"])
+    assert nc.loc["rsa", "coef"] > 2 * nc.loc["rsa", "se"]
+
+
+def test_rd_controls_remove_a_jump_in_observed_mix():
+    rng = np.random.default_rng(4)
+    n = 60000
+    x = rng.uniform(0.6, 0.8, n)
+    corp = rng.random(n) < 0.3 + 0.15 * (x >= 0.7)          # mix jumps at the step
+    y = 0.4 + 0.2 * (x - 0.7) - 0.03 * (x >= 0.7) + 0.2 * corp + rng.normal(0, 0.2, n)
+    plain = identify.rd_jump(x, y, 0.7, 0.08)
+    ctrl = identify.rd_jump(x, y, 0.7, 0.08, controls=corp.astype(float)[:, None])
+    assert plain["jump"] > 0.0                               # mix swamps the price effect
+    assert ctrl["jump"] == pytest.approx(-0.03, abs=0.01)
+
+
+def test_rd_clustered_se_is_wider_when_clusters_share_shocks():
+    rng = np.random.default_rng(5)
+    g = rng.integers(0, 40, 40000)
+    x = rng.uniform(0.6, 0.8, g.size)
+    y = 0.1 * (x >= 0.7) + rng.normal(0, 0.3, 40)[g] * (x >= 0.7) + rng.normal(0, 0.1, g.size)
+    assert identify.rd_jump(x, y, 0.7, 0.08, cluster=g)["se"] > 2 * identify.rd_jump(x, y, 0.7, 0.08)["se"]
 
 
 def test_adjusted_experiment_is_not_noisier(w):

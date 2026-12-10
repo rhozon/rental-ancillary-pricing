@@ -1031,7 +1031,7 @@
   {
    "size": "small",
    "model": "store history + public series",
-   "wape": 0.3027
+   "wape": 0.301
   },
   {
    "size": "medium",
@@ -1041,7 +1041,7 @@
   {
    "size": "medium",
    "model": "store history + public series",
-   "wape": 0.1397
+   "wape": 0.1482
   },
   {
    "size": "large",
@@ -1051,7 +1051,7 @@
   {
    "size": "large",
    "model": "store history + public series",
-   "wape": 0.0967
+   "wape": 0.1029
   },
   {
    "size": "all",
@@ -1061,7 +1061,7 @@
   {
    "size": "all",
    "model": "store history + public series",
-   "wape": 0.1188
+   "wape": 0.1252
   }
  ]
 }

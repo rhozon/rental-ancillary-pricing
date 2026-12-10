@@ -31,9 +31,13 @@ def experiment_inputs(offers):
     b = I._booked(offers, "ab")
     days = pd.to_datetime(b["search_date"]).dt.normalize().nunique()
     sw = b["store_id"] + "|" + pd.to_datetime(b["search_date"]).dt.strftime("%G-%V")
-    rho, m = icc(b["take_ldw"].astype(float), sw)
+    # A switchback compares store-weeks of the same store, so permanent store differences drop out:
+    # the correlation that costs power is the one left after removing each store's mean.
+    y = b["take_ldw"].astype(float)
+    rho_raw, _ = icc(y, sw)
+    rho, m = icc(y - y.groupby(b["store_id"]).transform("mean"), sw)
     return {"offers_per_day": len(b) / days, "days": int(days), "store_week_icc": rho, "offers_per_store_week": m,
-            "stores": int(b["store_id"].nunique())}
+            "store_week_icc_raw": rho_raw, "stores": int(b["store_id"].nunique())}
 
 
 def main(data_dir):

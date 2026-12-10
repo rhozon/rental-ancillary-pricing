@@ -54,22 +54,35 @@ def section_51(s, t, o):
     b = I._booked(of, "none")
     distinct = b.groupby("cell")["price_ldw"].nunique()
     b["lx"] = I.log_index(b, "ldw", "ratio")
-    cells = I.to_cells(b.assign(lx=b["lx"].round(3)), ["store_id", "car_class", "lx"], "take_ldw")
+    br = b.assign(lx=b["lx"].round(3))
+    cells = I.to_cells(br, ["store_id", "car_class", "lx"], "take_ldw")
+    by_row = I.logit(br.assign(y=br["take_ldw"].astype(float)), "y", ["lx"])
+    by_cell = I.logit(I.to_cells(br, ["lx"], "take_ldw"), "k", ["lx"], n="n")
     diag = {"offers_pre": len(b), "store_class_cells": int(distinct.size),
             "cells_with_one_ldw_price": int((distinct == 1).sum()),
-            "distinct_ratio_cells": len(cells), "ratio_p10_p50_p90": list(np.exp(b["lx"]).quantile([0.1, 0.5, 0.9]))}
+            "distinct_ratio_cells": len(cells), "ratio_p10_p50_p90": list(np.exp(b["lx"]).quantile([0.1, 0.5, 0.9])),
+            "logit_rows_vs_cells": {"rows": len(br), "cells": int(br["lx"].nunique()),
+                                    "slope_rows": float(by_row["params"][1]), "slope_cells": float(by_cell["params"][1]),
+                                    "se_rows": float(by_row["bse"][1]), "se_cells": float(by_cell["bse"][1])}}
 
+    h = 0.05
+    near = unpriced & pd.concat([(s["util_forecast"] - c).abs() < h for c in I.STEPS], axis=1).any(axis=1)
+    pk = pd.to_datetime(s["pickup_date"])
+    pre_no_shock = pre & ~pk.between(*SHOCK_QUARTER)
     board = []
     for a in ADDONS:
         tr = {"pre": E.true_elasticity(s, t, a, mask=pre), "ab": E.true_elasticity(s, t, a, mask=ab),
-              "unpriced": E.true_elasticity(s, t, a, mask=unpriced)}
+              "near_steps": E.true_elasticity(s, t, a, mask=near),
+              "pre_no_shock": E.true_elasticity(s, t, a, mask=pre_no_shock)}
         rows = []
         if I.BASIS[a] != "absolute":
             rows.append((I.naive(of, a), tr["pre"], "Naive regression on history"))
         if I.BASIS[a] == "ratio":
-            rows.append((I.rd(of, a), tr["unpriced"], "Discontinuity at utilisation steps"))
+            rows.append((I.rd(of, a, h=h), tr["near_steps"], "Discontinuity at utilisation steps"))
+            rows.append((I.rd(of, a, h=h, controls=True), tr["near_steps"],
+                         "Discontinuity, with customer controls"))
             rows.append((I.iv(of, o["calendar"], a), tr["pre"], "Instrument: rental price index"))
-            rows.append((I.iv(of, o["calendar"], a, exclude=SHOCK_QUARTER), tr["pre"],
+            rows.append((I.iv(of, o["calendar"], a, exclude=SHOCK_QUARTER), tr["pre_no_shock"],
                          "Instrument: rental price index, without spring 2024"))
             rows.append((I.iv(of, o["calendar"], a, "region_rate", o["store_days"], o["stores"]), tr["pre"],
                          "Instrument: other stores' rates in the region"))
@@ -80,12 +93,24 @@ def section_51(s, t, o):
             board.append({"addon": a, "method": label, "estimate": r["elasticity"], "se": r["se"], "truth": truth,
                           "first_stage_F": r.get("first_stage_F"), "n": r["n"]})
 
-    rd = I.rd(of, "ldw")
+    rd = I.rd(of, "ldw", h=h)
+    # How much of the take jump at each step is the customer mix, not the price: remove the
+    # step's causal effect from the true take probabilities and measure the jump that is left.
+    u = s.loc[unpriced]
+    p, sl = u["p_ldw"].to_numpy(), E.true_slopes(u, t, "ldw")
+    p_cf = 1 / (1 + np.exp(-(np.log(p / (1 - p)) + sl * np.log(u["step_mult"].to_numpy()))))
+    rd_mix = []
+    for c in I.STEPS:
+        total = I.rd_jump(u["util_forecast"], p, c, h)["jump"]
+        mix = I.rd_jump(u["util_forecast"], p_cf, c, h)["jump"]
+        rd_mix.append({"cutoff": c, "jump_expected_take": total, "jump_from_mix": mix, "mix_share": mix / total})
     plain, adj = I.experiment(of, "ldw"), I.experiment(of, "ldw", adjust=True)
+    cup = I.experiment(of, "ldw", cuped=True)
     ab_days = (pd.to_datetime(of.loc[of["arm"] != "none", "search_date"]).agg(["min", "max"]))
     days = (ab_days["max"] - ab_days["min"]).days + 1
     power = {"days": days, "se_plain": plain["se"], "se_adjusted": adj["se"],
              "variance_saved": 1 - (adj["se"] / plain["se"]) ** 2,
+             "variance_saved_cuped_only": 1 - (cup["se"] / plain["se"]) ** 2,
              "mde_plain": I.mde(plain["se"]), "mde_adjusted": I.mde(adj["se"]),
              "days_for_se_0_1": days * (plain["se"] / 0.1) ** 2}
     bands = {"rd_bandwidths": [{"h": h, **{k: v for k, v in I.rd(of, "ldw", h=h).items() if k in ("elasticity", "se")}}
@@ -93,7 +118,8 @@ def section_51(s, t, o):
     return {"diagnosis": diag, "scoreboard": board,
             "ratio_bins": {a: records(I.ratio_bins(of, a)) for a in ("ldw", "rsa")},
             "negative_control": records(I.negative_control(of, ["ldw", "sli", "fuel", "rsa", "seat"]).reset_index(names="addon")),
-            "rd_parts": records(rd["parts"]), "rd_balance": records(I.rd_balance(of)), **bands, "power": power}
+            "rd_parts": records(rd["parts"]), "rd_balance": records(I.rd_balance(of)), "rd_mix": r3(rd_mix),
+            **bands, "power": power}
 
 
 def section_52(s, t, o):
@@ -148,10 +174,13 @@ def section_53(s, t, o, cfg):
     lee = {}
     for a in ("ldw", "sli", "rsa"):
         b = M.lee_ab(of, a)
-        ctrl = s.loc[s["booked"] & (s["arm"] == "control")]
-        p, sl = ctrl[f"p_{a}"].to_numpy(), E.true_slopes(ctrl, t, a)
-        hi_p = 1 / (1 + np.exp(-(np.log(p / (1 - p)) + sl * np.log(1.075))))
-        lee[a] = {**b, "truth_always_booked": float((hi_p - p).mean())}
+        # Lee's target: customers who book at the higher price (they would also book at the lower
+        # one). By randomisation they look like the treated bookers, so take those and move each
+        # back to the control price.
+        hi = s.loc[s["booked"] & (s["arm"] == "treatment") & (s[f"factor_{a}"] >= 1.05)]
+        p, sl = hi[f"p_{a}"].to_numpy(), E.true_slopes(hi, t, a)
+        lo_p = 1 / (1 + np.exp(-(np.log(p / (1 - p)) - sl * np.log(hi[f"factor_{a}"].to_numpy()))))
+        lee[a] = {**b, "truth_always_booked": float((p - lo_p).mean())}
     elastic = []
     for a in ("ldw", "sli", "rsa", "fuel"):
         take_only = I.experiment(of, a)

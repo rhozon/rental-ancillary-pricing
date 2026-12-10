@@ -8,7 +8,15 @@
    0.2574,
    0.3077,
    0.3739
-  ]
+  ],
+  "logit_rows_vs_cells": {
+   "rows": 368241,
+   "cells": 891,
+   "slope_rows": -2.5162,
+   "slope_cells": -2.5162,
+   "se_rows": 0.0241,
+   "se_cells": 0.0241
+  }
  },
  "scoreboard": [
   {
@@ -23,9 +31,18 @@
   {
    "addon": "ldw",
    "method": "Discontinuity at utilisation steps",
-   "estimate": -0.7516,
-   "se": 0.0862,
-   "truth": -0.6898,
+   "estimate": -0.7237,
+   "se": 0.0859,
+   "truth": -0.7093,
+   "first_stage_F": null,
+   "n": 209026
+  },
+  {
+   "addon": "ldw",
+   "method": "Discontinuity, with customer controls",
+   "estimate": -0.6688,
+   "se": 0.0863,
+   "truth": -0.7093,
    "first_stage_F": null,
    "n": 209026
   },
@@ -43,7 +60,7 @@
    "method": "Instrument: rental price index, without spring 2024",
    "estimate": -0.7332,
    "se": 0.0598,
-   "truth": -0.6882,
+   "truth": -0.7235,
    "first_stage_F": 3938.117,
    "n": 326041
   },
@@ -95,9 +112,18 @@
   {
    "addon": "sli",
    "method": "Discontinuity at utilisation steps",
-   "estimate": -0.6722,
-   "se": 0.1532,
-   "truth": -0.7238,
+   "estimate": -0.7327,
+   "se": 0.1984,
+   "truth": -0.7434,
+   "first_stage_F": null,
+   "n": 209026
+  },
+  {
+   "addon": "sli",
+   "method": "Discontinuity, with customer controls",
+   "estimate": -0.6247,
+   "se": 0.1985,
+   "truth": -0.7434,
    "first_stage_F": null,
    "n": 209026
   },
@@ -115,7 +141,7 @@
    "method": "Instrument: rental price index, without spring 2024",
    "estimate": -0.7524,
    "se": 0.0891,
-   "truth": -0.724,
+   "truth": -0.7527,
    "first_stage_F": 3938.117,
    "n": 326041
   },
@@ -323,7 +349,7 @@
    "jump_take": 0.0431,
    "jump_logx": -0.1113,
    "wald": -0.3869,
-   "se": 0.0596,
+   "se": 0.0704,
    "mean_take": 0.4406,
    "n": 107365
   },
@@ -332,7 +358,7 @@
    "jump_take": 0.0404,
    "jump_logx": -0.1158,
    "wald": -0.3488,
-   "se": 0.0597,
+   "se": 0.0545,
    "mean_take": 0.5383,
    "n": 101661
   }
@@ -342,54 +368,68 @@
    "cutoff": 0.7,
    "variable": "corporate_code",
    "jump": 0.021,
-   "se": 0.0056
+   "se": 0.0067
   },
   {
    "cutoff": 0.7,
    "variable": "lead_days",
    "jump": -0.7625,
-   "se": 0.3387
+   "se": 0.3852
   },
   {
    "cutoff": 0.7,
    "variable": "length",
    "jump": -0.0865,
-   "se": 0.0305
+   "se": 0.0289
   },
   {
    "cutoff": 0.85,
    "variable": "corporate_code",
    "jump": 0.0236,
-   "se": 0.0061
+   "se": 0.0049
   },
   {
    "cutoff": 0.85,
    "variable": "lead_days",
    "jump": -1.646,
-   "se": 0.3437
+   "se": 0.3381
   },
   {
    "cutoff": 0.85,
    "variable": "length",
    "jump": -0.1657,
-   "se": 0.0315
+   "se": 0.0348
+  }
+ ],
+ "rd_mix": [
+  {
+   "cutoff": 0.7,
+   "jump_expected_take": 0.041,
+   "jump_from_mix": 0.0022,
+   "mix_share": 0.0542
+  },
+  {
+   "cutoff": 0.85,
+   "jump_expected_take": 0.0479,
+   "jump_from_mix": 0.0119,
+   "mix_share": 0.2492
   }
  ],
  "rd_bandwidths": [
   {
    "h": 0.03,
-   "elasticity": -0.6585,
-   "se": 0.1105
+   "elasticity": -0.6246,
+   "se": 0.1219
   },
   {
    "h": 0.05,
-   "elasticity": -0.7516,
-   "se": 0.0862
+   "elasticity": -0.7237,
+   "se": 0.0859
   },
   {
    "h": 0.08,
-   "elasticity": -0.7922,
-   "se": 0.0694
+   "elasticity": -0.7681,
+   "se": 0.0731
   }
  ],
  "power": {
@@ -397,6 +437,7 @@
   "se_plain": 0.0763,
   "se_adjusted": 0.0747,
   "variance_saved": 0.0415,
+  "variance_saved_cuped_only": 0.0222,
   "mde_plain": 0.2135,
   "mde_adjusted": 0.209,
   "days_for_se_0_1": 106.9906

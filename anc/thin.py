@@ -191,7 +191,13 @@ def _n_params(m, X):
 
 
 def demand_forecast(offers, store_days, stores, split):
-    """Bookings per store and day: store history alone against history plus public series."""
+    """Bookings per store and day: store history alone against history plus public series.
+
+    Only what is known when the forecast is made enters: TSA traffic on the same weekday 364 days
+    earlier (holidays and season, a year ahead) and how often the store had bad weather in the same
+    calendar month of the training period. Same-day traffic and weather are not used: they are
+    only known after the fact.
+    """
     import statsmodels.api as sm
 
     from anc import public
@@ -200,11 +206,14 @@ def demand_forecast(offers, store_days, stores, split):
     sd = store_days[["store_id", "date", "bad_weather"]].copy()
     sd["date"] = pd.to_datetime(sd["date"])
     d = sd.merge(cnt, on=["store_id", "date"], how="left").fillna({"y": 0})
-    pub = public.load()["daily"][["date", "tsa_mult"]]
-    d = d.merge(pub, on="date", how="left")
+    pub = public.load()["daily"][["date", "tsa_mult"]].copy()
+    pub["date"] = pub["date"] + pd.Timedelta(days=364)
+    d = d.merge(pub.rename(columns={"tsa_mult": "tsa_lag"}), on="date", how="left")
     d["dow"] = d["date"].dt.dayofweek
     d["month"] = d["date"].dt.month
     tr, te = d.loc[d["date"] < split].copy(), d.loc[d["date"] >= split].copy()
+    clim = tr.groupby(["store_id", "month"])["bad_weather"].mean().rename("bad_clim")
+    tr, te = tr.join(clim, on=["store_id", "month"]), te.join(clim, on=["store_id", "month"])
 
     hist = tr.groupby(["store_id", "dow"])["y"].mean().rename("pred")
     te["pred_hist"] = te.join(hist, on=["store_id", "dow"])["pred"].fillna(0).to_numpy()
@@ -212,12 +221,13 @@ def demand_forecast(offers, store_days, stores, split):
     def design(x):
         X = pd.get_dummies(x["store_id"], prefix="s", dtype=float)
         X = X.join(pd.get_dummies(x["dow"], prefix="d", drop_first=True, dtype=float))
-        X["log_tsa"] = np.log(x["tsa_mult"])
-        X["bad"] = x["bad_weather"].astype(float)
+        X["log_tsa_lag"] = np.log(x["tsa_lag"])
+        X["bad_clim"] = x["bad_clim"].fillna(0).astype(float)
         return X
-    Xtr = design(tr)
+    trp = tr.dropna(subset=["tsa_lag"])
+    Xtr = design(trp)
     Xte = design(te).reindex(columns=Xtr.columns, fill_value=0.0)
-    fit = sm.GLM(tr["y"], Xtr, family=sm.families.Poisson()).fit()
+    fit = sm.GLM(trp["y"], Xtr, family=sm.families.Poisson()).fit()
     te["pred_pub"] = fit.predict(Xte).to_numpy()
 
     size = store_groups(offers, stores).set_index("store_id")["size"].astype(str)
