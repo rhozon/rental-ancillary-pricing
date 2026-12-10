@@ -1,0 +1,193 @@
+{
+ "mechanism": {
+  "abandon_rate_full": 0.108,
+  "q_booked": 0.7002,
+  "q_abandoned": 0.741,
+  "mcar_z": 43.823,
+  "rows_per_day_pre": 351.1,
+  "rows_per_day_full": 408.9216,
+  "bookings_per_day_pre": 351.1,
+  "bookings_per_day_full": 364.768
+ },
+ "abandon_model": {
+  "slope": 3.9214,
+  "se": 0.0899,
+  "truth": 4.0,
+  "n": 125130,
+  "rate": 0.108
+ },
+ "pre_rate": [
+  {
+   "method": "Ignore the gap (bookings are all offers)",
+   "estimate": 0.0,
+   "se": null,
+   "truth": 0.0977
+  },
+  {
+   "method": "Carry over the logged months' rate",
+   "estimate": 0.108,
+   "se": null,
+   "truth": 0.0977
+  },
+  {
+   "method": "Weighting by the abandonment model, multiple imputation",
+   "estimate": 0.0984,
+   "se": 0.0009,
+   "truth": 0.0977
+  }
+ ],
+ "bounds": {
+  "no_assumption": [
+   0.0,
+   1.0
+  ],
+  "stable_months": [
+   0.0748,
+   0.1278
+  ],
+  "months": 10
+ },
+ "sold_per_offer": [
+  {
+   "addon": "ldw",
+   "ignore": 0.4912,
+   "weighted": 0.4428,
+   "truth": 0.4432
+  },
+  {
+   "addon": "sli",
+   "ignore": 0.2465,
+   "weighted": 0.2222,
+   "truth": 0.2224
+  },
+  {
+   "addon": "fuel",
+   "ignore": 0.228,
+   "weighted": 0.2056,
+   "truth": 0.2057
+  },
+  {
+   "addon": "rsa",
+   "ignore": 0.1669,
+   "weighted": 0.1505,
+   "truth": 0.1506
+  }
+ ],
+ "lee": {
+  "ldw": {
+   "lo": -0.0293,
+   "hi": -0.0103,
+   "naive": -0.0205,
+   "trim_share": 0.0187,
+   "observed_treated": 0.8693,
+   "observed_control": 0.8858,
+   "truth_always_booked": -0.0235
+  },
+  "sli": {
+   "lo": -0.007,
+   "hi": 0.0094,
+   "naive": -0.0033,
+   "trim_share": 0.0162,
+   "observed_treated": 0.8715,
+   "observed_control": 0.8858,
+   "truth_always_booked": -0.0116
+  },
+  "rsa": {
+   "lo": -0.0167,
+   "hi": -0.0039,
+   "naive": -0.0147,
+   "trim_share": 0.0127,
+   "observed_treated": 0.8746,
+   "observed_control": 0.8858,
+   "truth_always_booked": -0.0131
+  }
+ },
+ "elasticity": [
+  {
+   "addon": "ldw",
+   "take_only": -0.7014,
+   "take_only_se": 0.0763,
+   "per_offer": -0.8534,
+   "per_offer_se": 0.0798,
+   "bookings": -0.1549,
+   "bookings_se": 0.0246,
+   "truth_take_only": -0.7028,
+   "truth_per_offer": -0.8491
+  },
+  {
+   "addon": "sli",
+   "take_only": -0.5385,
+   "take_only_se": 0.1316,
+   "per_offer": -0.664,
+   "per_offer_se": 0.1339,
+   "bookings": -0.1257,
+   "bookings_se": 0.0243,
+   "truth_take_only": -0.717,
+   "truth_per_offer": -0.8143
+  },
+  {
+   "addon": "rsa",
+   "take_only": -1.2896,
+   "take_only_se": 0.165,
+   "per_offer": -1.3465,
+   "per_offer_se": 0.1663,
+   "bookings": -0.0616,
+   "bookings_se": 0.0245,
+   "truth_take_only": -1.1814,
+   "truth_per_offer": -1.2557
+  },
+  {
+   "addon": "fuel",
+   "take_only": -1.5628,
+   "take_only_se": 0.1465,
+   "per_offer": -1.581,
+   "per_offer_se": 0.1483,
+   "bookings": -0.0222,
+   "bookings_se": 0.0245,
+   "truth_take_only": -1.8013,
+   "truth_per_offer": -1.8011
+  }
+ ],
+ "logging_value": [
+  {
+   "months": 1,
+   "n": 13387,
+   "slope": 3.6369,
+   "slope_se": 0.3234,
+   "pre_rate": 0.0973,
+   "pre_rate_se": 0.0015
+  },
+  {
+   "months": 2,
+   "n": 26610,
+   "slope": 3.8351,
+   "slope_se": 0.2321,
+   "pre_rate": 0.0986,
+   "pre_rate_se": 0.0012
+  },
+  {
+   "months": 4,
+   "n": 53901,
+   "slope": 3.8992,
+   "slope_se": 0.1585,
+   "pre_rate": 0.0985,
+   "pre_rate_se": 0.0011
+  },
+  {
+   "months": 6,
+   "n": 81244,
+   "slope": 3.9172,
+   "slope_se": 0.124,
+   "pre_rate": 0.0983,
+   "pre_rate_se": 0.0009
+  },
+  {
+   "months": 10,
+   "n": 125130,
+   "slope": 3.9214,
+   "slope_se": 0.0899,
+   "pre_rate": 0.0986,
+   "pre_rate_se": 0.0007
+  }
+ ]
+}

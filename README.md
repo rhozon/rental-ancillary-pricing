@@ -52,7 +52,33 @@ Elasticity of the damage waiver's take rate with respect to its own price (truth
   weekly booking forecast error from 13.2% to 11.9%, mostly at large stores; small stores stay
   near 30%, the floor set by their own randomness.
 
-Numbers come from `results/s51.json` and `results/s52.json`.
+- `anc/missing.py` (section 5.3): in the fully logged months the abandoned offers carry a higher
+  add-on-to-rate index than the booked ones (0.74 against 0.70, z = 44), so the gap before March
+  2025 is not random. A logit of abandonment on that index, fitted on the logged months, gives a
+  slope of 3.92 (0.09) against 4.0. Before full logging the true abandonment rate was 9.8%:
+  ignoring the gap says 0%, carrying over the logged months' rate says 10.8%, and weighting each
+  booking by the model with 50 imputations says 9.84% (0.09). Ignoring the gap overstates add-ons
+  sold per offer by about 11% (damage waiver 0.49 against a true 0.44; weighting gives 0.443).
+  In the test, the take-only elasticity (-0.70) misses the bookings lost to the price: per offer
+  the damage waiver's elasticity is -0.85 (truth -0.85), and a 10% higher waiver costs about 1.5%
+  of bookings. Lee bounds, built as if only bookings had been logged, contain the truth for the
+  damage waiver and roadside but not for liability, whose test estimate is noisy; bounds say
+  nothing about sampling error. One month of full logging pins the abandonment slope to 0.32
+  standard errors, four months to 0.16.
+- `anc/extrapolate.py` (section 5.4): resampling offers one by one gives a take-rate standard error
+  of 0.0008; resampling store-weeks, 0.002; resampling whole stores, 0.012, fifteen times wider.
+  Over 200 redrawn worlds the offer-level interval covers the world's own take rate 97.5% of the
+  time but the process mean (a new store, a new year) only 16%; store clusters reach 75%, still
+  short with 24 stores. For the A/B elasticity the cluster choice barely matters (83% to 85%
+  against the process, 88% to 90% against each world's own truth), because the price was
+  randomised per customer. The universe (60% airport, 40% downtown, against 95% airport in the
+  sample) has a true elasticity of -0.75 against -0.70 for the sample; raking (-0.69, 0.11) and
+  MRP (-0.69) do not move toward it, because 5% of offers downtown are too few to measure the
+  downtown response. Out of the tested range, at 54% above the historical price, the true take is
+  0.333: the logit says 0.329, a straight line 0.323, a quadratic 0.262 and boosting 0.436, flat
+  at the last tested price.
+
+Numbers come from `results/s51.json` to `results/s54.json`.
 
 ## Run
 
@@ -60,5 +86,5 @@ Numbers come from `results/s51.json` and `results/s52.json`.
 pip install -e ".[dev]"
 pytest
 python -m anc.world data
-python -m scripts.run_sections data
+python -m scripts.run_sections data 200   # 200 redrawn worlds for coverage, about 12 minutes
 ```

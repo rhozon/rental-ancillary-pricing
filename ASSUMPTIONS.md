@@ -25,3 +25,10 @@ Every number below is a choice of the simulation, set in `configs/world.yaml`.
    level per store is synthetic. On a day with at least 0.5 in of rain or 1 in of snow at the
    region's airport, demand drops to 85%. Each of the 12 regions is tied to one airport station.
 10. The refuelling value uses the weekly US regular gasoline price.
+11. Abandonment depends on the add-on prices relative to the base rate and on nothing else. Given
+    that index the lost offers are missing at random, which is why weighting by the abandonment
+    model recovers them. Had abandonment also depended on unobserved taste for cover, no method
+    using these data could tell, and only bounds would be honest.
+12. The universe the estimates are carried to has 60% of offers at airports and 40% downtown; the
+    sample has about 95% at airports. The universe share stands in for a public total (airport
+    passengers against neighbourhood rentals) and is a choice, not a measurement.

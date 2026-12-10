@@ -1,0 +1,252 @@
+{
+ "universe": {
+  "shares": {
+   "airport": 0.6,
+   "downtown": 0.4
+  },
+  "sample_mix": {
+   "airport": 0.9465,
+   "downtown": 0.0535
+  },
+  "truth_sample": -0.7028,
+  "truth_universe": -0.7512,
+  "truth_by_kind": {
+   "airport": -0.6956,
+   "downtown": -0.842
+  },
+  "plain": {
+   "est": -0.7014,
+   "se": 0.0776,
+   "lo": -0.8711,
+   "hi": -0.5687,
+   "clusters": 60
+  },
+  "raked": {
+   "est": -0.6882,
+   "se": 0.1115,
+   "lo": -0.9055,
+   "hi": -0.4749,
+   "clusters": 60
+  },
+  "mrp": -0.6912,
+  "cells": [
+   {
+    "kind": "airport",
+    "proxy": "long",
+    "n": 26008,
+    "mean": 0.4051,
+    "est": -0.9421,
+    "se": 0.1338,
+    "post": -0.8633,
+    "u": 0.2622
+   },
+   {
+    "kind": "airport",
+    "proxy": "short_or_corp",
+    "n": 33506,
+    "mean": 0.5115,
+    "est": -0.5412,
+    "se": 0.0949,
+    "post": -0.5759,
+    "u": 0.3378
+   },
+   {
+    "kind": "downtown",
+    "proxy": "long",
+    "n": 1945,
+    "mean": 0.4021,
+    "est": -0.6867,
+    "se": 0.4845,
+    "post": -0.7069,
+    "u": 0.2312
+   },
+   {
+    "kind": "downtown",
+    "proxy": "short_or_corp",
+    "n": 1420,
+    "mean": 0.4873,
+    "est": -0.5827,
+    "se": 0.4853,
+    "post": -0.6935,
+    "u": 0.1688
+   }
+  ]
+ },
+ "out_of_range": {
+  "ldw": [
+   {
+    "factor": 0.9,
+    "truth": 0.4979,
+    "Linear in log price": 0.497,
+    "Quadratic in log price": 0.4949,
+    "Boosting": 0.4862,
+    "Logit in log price": 0.4971
+   },
+   {
+    "factor": 1.0,
+    "truth": 0.4632,
+    "Linear in log price": 0.4629,
+    "Quadratic in log price": 0.4639,
+    "Boosting": 0.4625,
+    "Logit in log price": 0.4629
+   },
+   {
+    "factor": 1.1,
+    "truth": 0.4324,
+    "Linear in log price": 0.432,
+    "Quadratic in log price": 0.4297,
+    "Boosting": 0.4359,
+    "Logit in log price": 0.4321
+   },
+   {
+    "factor": 1.32,
+    "truth": 0.3767,
+    "Linear in log price": 0.373,
+    "Quadratic in log price": 0.3478,
+    "Boosting": 0.4359,
+    "Logit in log price": 0.375
+   },
+   {
+    "factor": 1.54,
+    "truth": 0.3334,
+    "Linear in log price": 0.3231,
+    "Quadratic in log price": 0.2618,
+    "Boosting": 0.4359,
+    "Logit in log price": 0.3291
+   }
+  ],
+  "rsa": [
+   {
+    "factor": 0.9,
+    "truth": 0.1801,
+    "Linear in log price": 0.1784,
+    "Quadratic in log price": 0.1793,
+    "Boosting": 0.1697,
+    "Logit in log price": 0.1791
+   },
+   {
+    "factor": 1.0,
+    "truth": 0.1592,
+    "Linear in log price": 0.157,
+    "Quadratic in log price": 0.1566,
+    "Boosting": 0.157,
+    "Logit in log price": 0.1567
+   },
+   {
+    "factor": 1.1,
+    "truth": 0.1421,
+    "Linear in log price": 0.1377,
+    "Quadratic in log price": 0.1386,
+    "Boosting": 0.1476,
+    "Logit in log price": 0.1385
+   },
+   {
+    "factor": 1.32,
+    "truth": 0.1139,
+    "Linear in log price": 0.1007,
+    "Quadratic in log price": 0.1108,
+    "Boosting": 0.1476,
+    "Logit in log price": 0.1085
+   },
+   {
+    "factor": 1.54,
+    "truth": 0.0943,
+    "Linear in log price": 0.0694,
+    "Quadratic in log price": 0.094,
+    "Boosting": 0.1476,
+    "Logit in log price": 0.0878
+   }
+  ]
+ },
+ "bootstrap_full_world": {
+  "offer": {
+   "est": 0.4913,
+   "se": 0.0008,
+   "lo": 0.4898,
+   "hi": 0.4928,
+   "clusters": 368241
+  },
+  "store-week": {
+   "est": 0.4913,
+   "se": 0.002,
+   "lo": 0.4873,
+   "hi": 0.495,
+   "clusters": 8607
+  },
+  "store": {
+   "est": 0.4913,
+   "se": 0.0124,
+   "lo": 0.4668,
+   "hi": 0.5142,
+   "clusters": 60
+  }
+ },
+ "coverage": {
+  "reps": 200,
+  "world": {
+   "start": "2025-01-01",
+   "end": "2025-12-31",
+   "stores": {
+    "regions": 6,
+    "airport": 16,
+    "downtown": 8
+   },
+   "experiment": {
+    "start": "2025-07-01"
+   },
+   "logging": {
+    "full_from": "2025-03-01"
+   }
+  },
+  "table": [
+   {
+    "stat": "ab_elasticity",
+    "cluster": "offer",
+    "covers_world": 0.895,
+    "covers_process": 0.825,
+    "mean_se": 0.1053,
+    "sd_estimate": 0.1379
+   },
+   {
+    "stat": "ab_elasticity",
+    "cluster": "store",
+    "covers_world": 0.875,
+    "covers_process": 0.83,
+    "mean_se": 0.1071,
+    "sd_estimate": 0.1379
+   },
+   {
+    "stat": "ab_elasticity",
+    "cluster": "store-week",
+    "covers_world": 0.89,
+    "covers_process": 0.85,
+    "mean_se": 0.1055,
+    "sd_estimate": 0.1379
+   },
+   {
+    "stat": "take_rate",
+    "cluster": "offer",
+    "covers_world": 0.975,
+    "covers_process": 0.155,
+    "mean_se": 0.0027,
+    "sd_estimate": 0.0262
+   },
+   {
+    "stat": "take_rate",
+    "cluster": "store",
+    "covers_world": 1.0,
+    "covers_process": 0.75,
+    "mean_se": 0.0168,
+    "sd_estimate": 0.0262
+   },
+   {
+    "stat": "take_rate",
+    "cluster": "store-week",
+    "covers_world": 1.0,
+    "covers_process": 0.315,
+    "mean_se": 0.0055,
+    "sd_estimate": 0.0262
+   }
+  ]
+ }
+}

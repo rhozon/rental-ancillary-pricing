@@ -1,6 +1,6 @@
-"""Run sections 5.1 and 5.2 on the full synthetic world and write results/*.json for the app.
+"""Run sections 5.1 to 5.4 on the full synthetic world and write results/*.json for the app.
 
-Usage: python scripts/run_sections.py [data_dir]
+Usage: python -m scripts.run_sections [data_dir] [coverage_reps] [only, e.g. s53,s54]
 The data dir is what `python -m anc.world <dir>` wrote (truth/ and observed/).
 """
 from __future__ import annotations
@@ -15,7 +15,9 @@ import pandas as pd
 
 from anc import estimands as E
 from anc import identify as I
-from anc import thin
+from anc import extrapolate as X
+from anc import missing as M
+from anc import thin, world
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
@@ -120,17 +122,91 @@ def section_52(s, t, o):
             "forecast": records(thin.demand_forecast(of, o["store_days"], st, split="2025-01-01"))}
 
 
-def main(data_dir):
+COVERAGE_WORLD = dict(start="2025-01-01", end="2025-12-31", stores=dict(regions=6, airport=16, downtown=8),
+                      experiment=dict(start="2025-07-01"), logging=dict(full_from="2025-03-01"))
+
+
+def section_53(s, t, o, cfg):
+    of = o["offers"]
+    full_from = pd.Timestamp(cfg["logging"]["full_from"])
+    slope_true = cfg["abandon"]["slope"]
+    pre = s["reached_addons"] & (s["search_date"] < full_from)
+    ab = s["reached_addons"] & (s["arm"] != "none")
+    imp = M.impute_pre(of, m=50, seed=7)
+    fit = M.abandon_model(of)
+    truth_rate = float(s.loc[pre, "abandoned"].mean())
+    rate_board = [
+        {"method": "Ignore the gap (bookings are all offers)", "estimate": imp["ignore"], "se": None},
+        {"method": "Carry over the logged months' rate", "estimate": imp["carry_over"], "se": None},
+        {"method": "Weighting by the abandonment model, multiple imputation", "estimate": imp["estimate"], "se": imp["se_total"]},
+    ]
+    for r in rate_board:
+        r["truth"] = truth_rate
+    sold = [{"addon": a, "ignore": v["ignore"], "weighted": v["weighted"],
+             "truth": float((s.loc[pre, "booked"] & s.loc[pre, f"take_{a}"]).mean())} for a, v in imp["sold_per_offer"].items()]
+    lee = {}
+    for a in ("ldw", "sli", "rsa"):
+        b = M.lee_ab(of, a)
+        ctrl = s.loc[s["booked"] & (s["arm"] == "control")]
+        p, sl = ctrl[f"p_{a}"].to_numpy(), E.true_slopes(ctrl, t, a)
+        hi_p = 1 / (1 + np.exp(-(np.log(p / (1 - p)) + sl * np.log(1.075))))
+        lee[a] = {**b, "truth_always_booked": float((hi_p - p).mean())}
+    elastic = []
+    for a in ("ldw", "sli", "rsa", "fuel"):
+        take_only = I.experiment(of, a)
+        per_offer = M.per_offer_ab(of, a)
+        booking = M.per_offer_ab(of, a, outcome="booked")
+        elastic.append({"addon": a, "take_only": take_only["elasticity"], "take_only_se": take_only["se"],
+                        "per_offer": per_offer["elasticity"], "per_offer_se": per_offer["se"],
+                        "bookings": booking["elasticity"], "bookings_se": booking["se"],
+                        "truth_take_only": E.true_elasticity(s, t, a, mask=s["booked"] & ab),
+                        "truth_per_offer": E.true_total_elasticity(s, t, a, slope_true, mask=ab)})
+    return {"mechanism": M.mechanism(of), "abandon_model": {"slope": fit["slope"], "se": fit["slope_se"], "truth": slope_true,
+                                                           "n": fit["n"], "rate": fit["rate"]},
+            "pre_rate": rate_board, "bounds": M.bounds_pre(of), "sold_per_offer": sold, "lee": lee,
+            "elasticity": elastic, "logging_value": records(M.logging_value(of))}
+
+
+def section_54(s, t, o, cfg, coverage_reps=0):
+    of = o["offers"]
+    shares = cfg["universe"]["offer_share"]
+    ab = s["booked"] & (s["arm"] != "none")
+    u = X.universe(of, "ldw", shares, b=300, seed=3)
+    out = {"universe": {"shares": shares, "sample_mix": u["sample_mix"],
+                        "truth_sample": X.universe_truth(s, t, "ldw", u["sample_mix"], mask=ab),
+                        "truth_universe": X.universe_truth(s, t, "ldw", shares, mask=ab),
+                        "truth_by_kind": {k: X.universe_truth(s, t, "ldw", {k: 1.0}, mask=ab) for k in ("airport", "downtown")},
+                        "plain": u["plain"], "raked": u["raked"], "mrp": u["mrp"], "cells": records(u["cells"])},
+           "out_of_range": {a: records(X.out_of_range(of, s, t, a)) for a in ("ldw", "rsa")}}
+    pre = I._booked(of, "none")
+    pre["y"] = pre["take_ldw"].astype(float)
+    pre["store_week"] = pre["store_id"] + "|" + pd.to_datetime(pre["pickup_date"]).dt.strftime("%G-%V")
+    out["bootstrap_full_world"] = {name: X.boot(pre, "y", None, col, b=300, seed=5) for name, col in X.CLUSTERS.items()}
+    if coverage_reps:
+        cov = X.coverage(COVERAGE_WORLD, reps=coverage_reps, b=200)
+        summ = cov.groupby(["stat", "cluster"]).agg(covers_world=("covers_world", "mean"), covers_process=("covers_process", "mean"),
+                                                    mean_se=("se", "mean"), sd_estimate=("est", "std")).reset_index()
+        out["coverage"] = {"reps": coverage_reps, "world": COVERAGE_WORLD, "table": records(summ)}
+    return out
+
+
+def main(data_dir, coverage_reps=0, only=None):
     d = Path(data_dir)
     s = pd.read_parquet(d / "truth" / "sessions.parquet")
     t = pd.read_parquet(d / "truth" / "truth.parquet")
     o = {k: pd.read_parquet(d / "observed" / f"{k}.parquet") for k in ("offers", "calendar", "store_days", "stores")}
     OUT.mkdir(exist_ok=True)
-    for name, fn in (("s51", section_51), ("s52", section_52)):
-        res = r3(fn(s, t, o))
+    cfg = world.load_config()
+    jobs = (("s51", lambda: section_51(s, t, o)), ("s52", lambda: section_52(s, t, o)),
+            ("s53", lambda: section_53(s, t, o, cfg)), ("s54", lambda: section_54(s, t, o, cfg, coverage_reps)))
+    for name, fn in jobs:
+        if only and name not in only:
+            continue
+        res = r3(fn())
         (OUT / f"{name}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
         print(name, "written")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "data")
+    main(sys.argv[1] if len(sys.argv) > 1 else "data", int(sys.argv[2]) if len(sys.argv) > 2 else 0,
+         set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None)

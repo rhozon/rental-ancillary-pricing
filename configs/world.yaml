@@ -95,3 +95,6 @@ experiment:
   factors: [0.90, 0.95, 1.05, 1.10]
 logging:
   full_from: "2025-03-01"  # before this, only completed bookings were kept
+universe:
+  # share of offers by store kind in the universe the estimates are carried to (the sample is mostly airport)
+  offer_share: {airport: 0.60, downtown: 0.40}
