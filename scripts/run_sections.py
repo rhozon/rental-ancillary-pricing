@@ -1,4 +1,4 @@
-"""Run sections 5.1 to 5.4 on the full synthetic world and write results/*.json for the app.
+"""Run sections 5.1 to 6 on the full synthetic world and write results/*.json for the app.
 
 Usage: python -m scripts.run_sections [data_dir] [coverage_reps] [only, e.g. s53,s54]
 The data dir is what `python -m anc.world <dir>` wrote (truth/ and observed/).
@@ -15,6 +15,7 @@ import pandas as pd
 
 from anc import estimands as E
 from anc import identify as I
+from anc import business as Bz
 from anc import extrapolate as X
 from anc import missing as M
 from anc import thin, world
@@ -190,15 +191,57 @@ def section_54(s, t, o, cfg, coverage_reps=0):
     return out
 
 
+def section_6(s, t, o, cfg, claims_truth):
+    of, cl = o["offers"], o["claims"]
+    shock = cfg["demand"]["shock"]
+    m = Bz.claim_model(of, cl)
+    names = cfg["classes"]["names"]
+    sev_true = dict(zip(names, np.array(cfg["classes"]["car_value"]) * cfg["claims"]["severity_share"]))
+    b = of.loc[of["booked"]]
+    rm = Bz.true_region_mult(s, claims_truth, cfg)
+    tc, ec = Bz.true_cost(b, cfg, rm), Bz.expected_cost(m, b)
+    cost = pd.DataFrame({"car_class": b["car_class"].astype(str).to_numpy(), "est": ec, "truth": tc,
+                         "per_day_est": ec / b["length"].to_numpy(), "ldw_per_day": b["price_ldw"].to_numpy()})
+    cost = cost.groupby("car_class").mean().reset_index()
+    cost["severity_est"] = cost["car_class"].map(m["severity_by_class"])
+    cost["severity_truth"] = cost["car_class"].map(sev_true)
+    pol = Bz.policies(of, cl, s, t, claims_truth, cfg)
+    pers = Bz.personalise(of, cl, s, t, claims_truth, cfg)
+    pace = Bz.pace(of, lead=14)
+    al = Bz.alarms(pace)
+    sh0, sh1 = pd.Timestamp(shock["start"]), pd.Timestamp(shock["end"])
+    in_shock = al["pickup_date"].between(sh0, sh1)
+    near = al["pickup_date"].between(sh0 - pd.Timedelta(days=7), sh1 + pd.Timedelta(days=7))
+    pv = pace.dropna(subset=["expected", "history_forecast"])
+    win = pv["pickup_date"].between(sh0, sh1)
+    echo = pv["pickup_date"].between(sh0 + pd.DateOffset(years=1), sh1 + pd.DateOffset(years=1))
+    wape = lambda d: float((d["final"] - d["history_forecast"]).abs().sum() / d["final"].sum())
+    fc = Bz.forecast_backtest(of)
+    return {"claims": {"by_class": records(cost)},
+            "policies": records(pol["table"]), "profit_curve": records(pol["curve"]),
+            "personalise": {"table": records(pers["table"]), "per_group": pers["per_group"], "single": pers["single"],
+                            "audit_kind": records(pers["audit_kind"]), "audit_region": records(pers["audit_region"])},
+            "forecast": records(fc),
+            "pace": {"lead": 14, "first_alarm_in_shock": str(al.loc[in_shock, "alarm_date"].min().date()) if in_shock.any() else None,
+                     "first_alarm_pickup": str(al.loc[in_shock, "pickup_date"].min().date()) if in_shock.any() else None,
+                     "shock_start": shock["start"], "false_alarms": int((~near).sum()),
+                     "false_alarm_dates": [str(d.date()) for d in al.loc[~near, "pickup_date"]],
+                     "history_wape_shock": wape(pv.loc[win]), "history_wape_other": wape(pv.loc[~win & ~echo]),
+                     "history_wape_echo_next_year": wape(pv.loc[echo]),
+                     "series": records(pv.assign(pickup_date=pv["pickup_date"].dt.strftime("%Y-%m-%d"))[
+                         ["pickup_date", "onhand", "expected", "final", "history_forecast", "ratio"]])}}
+
+
 def main(data_dir, coverage_reps=0, only=None):
     d = Path(data_dir)
     s = pd.read_parquet(d / "truth" / "sessions.parquet")
     t = pd.read_parquet(d / "truth" / "truth.parquet")
-    o = {k: pd.read_parquet(d / "observed" / f"{k}.parquet") for k in ("offers", "calendar", "store_days", "stores")}
+    o = {k: pd.read_parquet(d / "observed" / f"{k}.parquet") for k in ("offers", "calendar", "store_days", "stores", "claims")}
     OUT.mkdir(exist_ok=True)
     cfg = world.load_config()
     jobs = (("s51", lambda: section_51(s, t, o)), ("s52", lambda: section_52(s, t, o)),
-            ("s53", lambda: section_53(s, t, o, cfg)), ("s54", lambda: section_54(s, t, o, cfg, coverage_reps)))
+            ("s53", lambda: section_53(s, t, o, cfg)), ("s54", lambda: section_54(s, t, o, cfg, coverage_reps)),
+            ("s6", lambda: section_6(s, t, o, cfg, pd.read_parquet(d / "truth" / "claims.parquet"))))
     for name, fn in jobs:
         if only and name not in only:
             continue

@@ -98,3 +98,9 @@ logging:
 universe:
   # share of offers by store kind in the universe the estimates are carried to (the sample is mostly airport)
   offer_share: {airport: 0.60, downtown: 0.40}
+business:
+  # contribution of the base rate after fleet and staff costs, as a share of the rate (a choice of the case)
+  base_margin: 0.30
+  floor: 0.80        # price factors the business allows, relative to today's add-on price
+  cap: 1.30
+  max_step: 0.10     # largest single change

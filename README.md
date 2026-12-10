@@ -78,7 +78,27 @@ Elasticity of the damage waiver's take rate with respect to its own price (truth
   0.333: the logit says 0.329, a straight line 0.323, a quadratic 0.262 and boosting 0.436, flat
   at the last tested price.
 
-Numbers come from `results/s51.json` to `results/s54.json`.
+- `anc/business.py` (section 6): a Poisson model of claims per rental day and a gamma model of
+  cost per claim put the expected claim cost of a waiver buyer within 3% of the truth for
+  economy, compact and midsize cars (luxury 13% high, SUV 11% low, on few claims). Profit per
+  offer counts the base rate's margin, the add-ons, the claims the waiver covers and the bookings
+  lost to abandonment. In this world today's waiver price is already close to the best: the
+  oracle optimum is 5% lower and earns $0.06 more per offer out of $100.4, the estimated optimum
+  keeps today's price, and the add-on revenue rule (push to the top of the revenue curve, here
+  the 30% cap) loses $2.58 per offer and 5.6% of bookings. A price per traveller group (long lead
+  time against short lead or corporate code), chosen on three months of the test and judged on
+  the next three by inverse propensity weighting, is worth nothing here: the truth puts it $0.25
+  below today's price and the weighted estimate cannot tell them apart (standard error near $3).
+  The groups use only lead time and corporate code; the price they imply differs by 1% between
+  airport and downtown and by less than 0.5% across regions. Forecasting the weekly waiver take
+  rate 1 to 8 weeks ahead, boosting with the bookings already on hand misses by 4% to 6%,
+  against 8% to 15% for the last eight weeks and 10% to 16% for last year rescaled. Booking pace
+  14 days before pickup (DuckDB window queries) raised the alarm on 5 April 2024, ten days
+  before the unannounced spring surge began, with no false alarm in two years; a forecast from
+  last year's bookings missed by 21% during the surge and by 23% a year later, when it expected
+  the surge to repeat, against 10% on other days.
+
+Numbers come from `results/s51.json` to `results/s54.json` and `results/s6.json`.
 
 ## Run
 

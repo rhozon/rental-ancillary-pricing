@@ -32,3 +32,9 @@ Every number below is a choice of the simulation, set in `configs/world.yaml`.
 12. The universe the estimates are carried to has 60% of offers at airports and 40% downtown; the
     sample has about 95% at airports. The universe share stands in for a public total (airport
     passengers against neighbourhood rentals) and is a choice, not a measurement.
+13. Whether a customer buys the damage waiver does not change the chance of a claim: no adverse
+    selection and no moral hazard. A real book of rentals would need to test this before pricing
+    the waiver off claim costs.
+14. The base rate contributes 30% of its value after fleet and staff costs; add-on revenue is
+    counted in full, less the claims the waiver covers. Prices may move between 80% and 130% of
+    today's, at most 10% per change.
