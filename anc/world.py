@@ -15,6 +15,8 @@ import numpy as np
 import pandas as pd
 import yaml
 
+from anc import public
+
 CONFIG = Path(__file__).resolve().parent.parent / "configs" / "world.yaml"
 SEGMENTS = ("business", "leisure")
 
@@ -84,9 +86,17 @@ def _calendar(cfg, rng):
     g = cfg["gas"]
     gas_w = g["level"] + g["season_amp"] * np.sin(2 * np.pi * (weeks.week - 14) / 52) + np.cumsum(rng.normal(0, g["walk_sd"], len(weeks)))
     gas = np.clip(pd.Series(gas_w, index=weeks)[days.to_period("W")].to_numpy(), g["floor"], g["cap"])
+    demand_mult = np.array(dem["month"])[days.month - 1] * np.array(dem["dow"])[days.dayofweek] * hmult
+    if cfg.get("calibration", {}).get("public"):
+        pub = public.load()["daily"].set_index("date").reindex(days)
+        if pub.isna().any().any():
+            raise ValueError(f"public series do not cover {cfg['start']} to {cfg['end']}")
+        demand_mult = pub["tsa_mult"].to_numpy()
+        market = pub["market_index"].to_numpy()
+        gas = pub["gas_price"].to_numpy()
     return pd.DataFrame({
         "date": days, "dow": days.dayofweek, "month": days.month,
-        "demand_mult": np.array(dem["month"])[days.month - 1] * np.array(dem["dow"])[days.dayofweek] * hmult,
+        "demand_mult": demand_mult,
         "holiday": hmult > 1, "shock": shock, "market_index": market, "gas_price": gas,
     })
 
@@ -115,6 +125,12 @@ def generate(cfg):
     # demand, utilisation forecast and the stepped base-rate rule
     sh = cfg["demand"]["shock"]
     lam = stores["size"].to_numpy()[:, None] * cal["demand_mult"].to_numpy()[None, :] * np.where(cal["shock"].to_numpy() > 0, sh["demand"], 1.0)[None, :]
+    bad = np.zeros((S, D), dtype=bool)
+    calib = cfg.get("calibration", {})
+    if calib.get("public"):
+        wx = public.load()["weather"].pivot(index="region", columns="date", values="bad_weather")
+        bad = wx.reindex(columns=cal["date"]).loc[stores["region"]].to_numpy().astype(bool)
+        lam = lam * np.where(bad, calib.get("weather_mult", 1.0), 1.0)
     cap = np.quantile(lam, cfg["stores"]["capacity_quantile"], axis=1) / cfg["stores"]["capacity_util"]
     util = lam / cap[:, None] * np.exp(rng.normal(0, br["util_noise_sd"], (S, D)))
     step = np.ones((S, D))
@@ -130,7 +146,8 @@ def generate(cfg):
     store_days = pd.DataFrame({
         "store_id": np.repeat(stores["store_id"].to_numpy(), D), "date": np.tile(cal["date"].to_numpy(), S),
         "lam": lam.ravel(), "util_forecast": util.ravel(), "step_mult": step.ravel(), "demand_z": demand_z.ravel(),
-        "shock": np.tile(cal["shock"].to_numpy(), S), "base_rate_economy": rate[:, :, 0].ravel(),
+        "shock": np.tile(cal["shock"].to_numpy(), S), "bad_weather": bad.ravel(),
+        "base_rate_economy": rate[:, :, 0].ravel(),
     })
 
     # searches
@@ -273,7 +290,7 @@ def observe(w, cfg):
     searches = s.loc[full, ["session_id", "store_id", "search_date", "pickup_date", "lead_days", "length",
                             "corporate_code", "car_class", "booked"]]
     cal = w["calendar"][["date", "dow", "holiday", "market_index", "gas_price"]]
-    days = w["store_days"][["store_id", "date", "util_forecast", "step_mult", "base_rate_economy"]]
+    days = w["store_days"][["store_id", "date", "util_forecast", "step_mult", "bad_weather", "base_rate_economy"]]
     claims = w["claims"][["session_id", "n_claims", "cost", "covered"]]
     return {"offers": offers.reset_index(drop=True), "searches": searches.reset_index(drop=True),
             "stores": w["stores"][["store_id", "region", "kind"]], "calendar": cal, "store_days": days, "claims": claims}

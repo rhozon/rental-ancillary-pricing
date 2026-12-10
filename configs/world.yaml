@@ -48,12 +48,16 @@ base_rate:
   noise_sd: 0.03
   steps: [[0.70, 1.12], [0.85, 1.25]]   # utilisation threshold, multiplier
   util_noise_sd: 0.08
+calibration:
+  public: true          # take demand shape, rental CPI, gasoline and weather from public/ (see anc/public.py)
+  weather_mult: 0.85    # demand on a bad-weather day (rain >= 0.5 in or snow >= 1 in at the region's airport)
+
 market:
   trend_per_year: 0.03
   season_amp: 0.04
   ar_sd: 0.01
 gas:
-  level: 3.4
+  level: 3.3
   season_amp: 0.3
   walk_sd: 0.05
   floor: 2.8

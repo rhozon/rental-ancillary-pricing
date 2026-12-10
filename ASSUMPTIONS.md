@@ -10,7 +10,8 @@ Every number below is a choice of the simulation, set in `configs/world.yaml`.
 2. Leisure customers are more price sensitive than business customers. The segment is not
    observed; lead time, day of week, rental length and a corporate code hint at it.
 3. Stores differ in taste and price sensitivity; half of that difference is shared by the region.
-4. The base rate follows a market index and steps up by 12% and 25% when forecast utilisation
+4. The base rate follows a market index (the BLS CPI for car and truck rental, rebased to January
+   2023) and steps up by 12% and 25% when forecast utilisation
    passes 70% and 85%.
 5. Busy days bring customers more willing to buy add-ons. This makes a naive regression of take
    rate on price biased.
@@ -20,3 +21,7 @@ Every number below is a choice of the simulation, set in `configs/world.yaml`.
    the observed data announces it.
 8. Damage claims follow a Poisson count per rental day by car class, season and region, with
    gamma-distributed cost proportional to the value of the car.
+9. Daily demand follows the shape of TSA checkpoint counts, each year scaled to mean one; the
+   level per store is synthetic. On a day with at least 0.5 in of rain or 1 in of snow at the
+   region's airport, demand drops to 85%. Each of the 12 regions is tied to one airport station.
+10. The refuelling value uses the weekly US regular gasoline price.
