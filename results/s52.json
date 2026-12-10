@@ -1,0 +1,1067 @@
+{
+ "diagnosis": {
+  "stores": 60,
+  "stores_under_50_bookings_month": 18,
+  "median_bookings_month": 171.0,
+  "true_store_spread_sd": 0.1604,
+  "ab_months": 6,
+  "store_se_median": 0.7056,
+  "hierarchy": {
+   "mu": -0.6973,
+   "tau_store": 0.0,
+   "tau_group": 0.2253
+  }
+ },
+ "stores": [
+  {
+   "store_id": "S00",
+   "region": "R08",
+   "kind": "airport",
+   "size": "large",
+   "volume": 15943,
+   "n": 2270,
+   "est": -0.1886,
+   "se": 0.558,
+   "post": -0.7189,
+   "truth": -0.9913,
+   "months_for_se_at_spread": 72.6496
+  },
+  {
+   "store_id": "S01",
+   "region": "R04",
+   "kind": "airport",
+   "size": "large",
+   "volume": 17179,
+   "n": 2538,
+   "est": -0.481,
+   "se": 0.3217,
+   "post": -0.7325,
+   "truth": -0.6531,
+   "months_for_se_at_spread": 24.1489
+  },
+  {
+   "store_id": "S02",
+   "region": "R05",
+   "kind": "airport",
+   "size": "large",
+   "volume": 19632,
+   "n": 2830,
+   "est": -1.0295,
+   "se": 0.4624,
+   "post": -0.8962,
+   "truth": -0.6589,
+   "months_for_se_at_spread": 49.8924
+  },
+  {
+   "store_id": "S03",
+   "region": "R10",
+   "kind": "airport",
+   "size": "large",
+   "volume": 10991,
+   "n": 1649,
+   "est": -0.1826,
+   "se": 0.4064,
+   "post": -0.6744,
+   "truth": -0.5514,
+   "months_for_se_at_spread": 38.5329
+  },
+  {
+   "store_id": "S04",
+   "region": "R01",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 6190,
+   "n": 859,
+   "est": -0.675,
+   "se": 0.6565,
+   "post": -0.6348,
+   "truth": -0.8076,
+   "months_for_se_at_spread": 100.5603
+  },
+  {
+   "store_id": "S05",
+   "region": "R01",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 6427,
+   "n": 934,
+   "est": -0.9098,
+   "se": 0.6465,
+   "post": -0.6348,
+   "truth": -0.7657,
+   "months_for_se_at_spread": 97.5346
+  },
+  {
+   "store_id": "S06",
+   "region": "R04",
+   "kind": "airport",
+   "size": "large",
+   "volume": 15543,
+   "n": 2257,
+   "est": -1.0515,
+   "se": 0.352,
+   "post": -0.7325,
+   "truth": -0.6432,
+   "months_for_se_at_spread": 28.9157
+  },
+  {
+   "store_id": "S07",
+   "region": "R00",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 3902,
+   "n": 623,
+   "est": -1.2448,
+   "se": 0.7582,
+   "post": -0.5998,
+   "truth": -0.6969,
+   "months_for_se_at_spread": 134.1418
+  },
+  {
+   "store_id": "S08",
+   "region": "R02",
+   "kind": "airport",
+   "size": "large",
+   "volume": 10057,
+   "n": 1466,
+   "est": -0.8738,
+   "se": 0.3948,
+   "post": -0.6911,
+   "truth": -0.716,
+   "months_for_se_at_spread": 36.3679
+  },
+  {
+   "store_id": "S09",
+   "region": "R11",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 8393,
+   "n": 1192,
+   "est": -2.4257,
+   "se": 0.5612,
+   "post": -1.0253,
+   "truth": -0.8274,
+   "months_for_se_at_spread": 73.4924
+  },
+  {
+   "store_id": "S10",
+   "region": "R05",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 2864,
+   "n": 438,
+   "est": -2.0007,
+   "se": 1.2525,
+   "post": -0.8962,
+   "truth": -0.8914,
+   "months_for_se_at_spread": 366.0752
+  },
+  {
+   "store_id": "S11",
+   "region": "R03",
+   "kind": "airport",
+   "size": "large",
+   "volume": 12340,
+   "n": 1799,
+   "est": -0.0445,
+   "se": 0.4475,
+   "post": -0.5536,
+   "truth": -0.7602,
+   "months_for_se_at_spread": 46.718
+  },
+  {
+   "store_id": "S12",
+   "region": "R11",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 6824,
+   "n": 1041,
+   "est": -1.3739,
+   "se": 0.5099,
+   "post": -1.0253,
+   "truth": -0.7583,
+   "months_for_se_at_spread": 60.6629
+  },
+  {
+   "store_id": "S13",
+   "region": "R09",
+   "kind": "airport",
+   "size": "large",
+   "volume": 15892,
+   "n": 2282,
+   "est": -0.5059,
+   "se": 0.3551,
+   "post": -0.6763,
+   "truth": -0.6311,
+   "months_for_se_at_spread": 29.4172
+  },
+  {
+   "store_id": "S14",
+   "region": "R04",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 6191,
+   "n": 925,
+   "est": -0.9896,
+   "se": 0.5311,
+   "post": -0.7325,
+   "truth": -0.6405,
+   "months_for_se_at_spread": 65.8127
+  },
+  {
+   "store_id": "S15",
+   "region": "R09",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 8287,
+   "n": 1189,
+   "est": -1.3086,
+   "se": 0.4461,
+   "post": -0.6763,
+   "truth": -0.8663,
+   "months_for_se_at_spread": 46.4318
+  },
+  {
+   "store_id": "S16",
+   "region": "R06",
+   "kind": "airport",
+   "size": "large",
+   "volume": 23965,
+   "n": 3533,
+   "est": -0.253,
+   "se": 0.3421,
+   "post": -0.6417,
+   "truth": -0.6863,
+   "months_for_se_at_spread": 27.3128
+  },
+  {
+   "store_id": "S17",
+   "region": "R00",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 8036,
+   "n": 1168,
+   "est": 0.0546,
+   "se": 0.4772,
+   "post": -0.5998,
+   "truth": -0.5685,
+   "months_for_se_at_spread": 53.1289
+  },
+  {
+   "store_id": "S18",
+   "region": "R09",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 3423,
+   "n": 488,
+   "est": -1.0335,
+   "se": 0.962,
+   "post": -0.6763,
+   "truth": -0.7384,
+   "months_for_se_at_spread": 215.9613
+  },
+  {
+   "store_id": "S19",
+   "region": "R02",
+   "kind": "airport",
+   "size": "large",
+   "volume": 11641,
+   "n": 1682,
+   "est": -0.409,
+   "se": 0.5146,
+   "post": -0.6911,
+   "truth": -0.8003,
+   "months_for_se_at_spread": 61.7991
+  },
+  {
+   "store_id": "S20",
+   "region": "R10",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 6369,
+   "n": 976,
+   "est": -0.7291,
+   "se": 0.763,
+   "post": -0.6744,
+   "truth": -0.8811,
+   "months_for_se_at_spread": 135.8574
+  },
+  {
+   "store_id": "S21",
+   "region": "R06",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 4071,
+   "n": 625,
+   "est": -0.9558,
+   "se": 0.8128,
+   "post": -0.6417,
+   "truth": -0.7893,
+   "months_for_se_at_spread": 154.1664
+  },
+  {
+   "store_id": "S22",
+   "region": "R01",
+   "kind": "airport",
+   "size": "large",
+   "volume": 10972,
+   "n": 1596,
+   "est": -0.2135,
+   "se": 0.4259,
+   "post": -0.6348,
+   "truth": -0.4683,
+   "months_for_se_at_spread": 42.3315
+  },
+  {
+   "store_id": "S23",
+   "region": "R11",
+   "kind": "airport",
+   "size": "large",
+   "volume": 10789,
+   "n": 1542,
+   "est": -1.02,
+   "se": 0.4354,
+   "post": -1.0253,
+   "truth": -0.5733,
+   "months_for_se_at_spread": 44.2413
+  },
+  {
+   "store_id": "S24",
+   "region": "R04",
+   "kind": "airport",
+   "size": "large",
+   "volume": 9337,
+   "n": 1366,
+   "est": -0.7811,
+   "se": 0.4238,
+   "post": -0.7325,
+   "truth": -0.6381,
+   "months_for_se_at_spread": 41.9169
+  },
+  {
+   "store_id": "S25",
+   "region": "R05",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 7720,
+   "n": 1098,
+   "est": -0.5324,
+   "se": 0.683,
+   "post": -0.8962,
+   "truth": -0.9764,
+   "months_for_se_at_spread": 108.8368
+  },
+  {
+   "store_id": "S26",
+   "region": "R09",
+   "kind": "airport",
+   "size": "large",
+   "volume": 37556,
+   "n": 5493,
+   "est": -0.4248,
+   "se": 0.2516,
+   "post": -0.6763,
+   "truth": -0.6779,
+   "months_for_se_at_spread": 14.7661
+  },
+  {
+   "store_id": "S27",
+   "region": "R07",
+   "kind": "airport",
+   "size": "large",
+   "volume": 11167,
+   "n": 1636,
+   "est": 0.0897,
+   "se": 0.5018,
+   "post": -0.5233,
+   "truth": -0.7224,
+   "months_for_se_at_spread": 58.7616
+  },
+  {
+   "store_id": "S28",
+   "region": "R05",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 6037,
+   "n": 905,
+   "est": -2.6231,
+   "se": 0.7589,
+   "post": -0.8962,
+   "truth": -0.8227,
+   "months_for_se_at_spread": 134.3814
+  },
+  {
+   "store_id": "S29",
+   "region": "R02",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 8475,
+   "n": 1219,
+   "est": -0.7452,
+   "se": 0.5829,
+   "post": -0.6911,
+   "truth": -0.7523,
+   "months_for_se_at_spread": 79.2847
+  },
+  {
+   "store_id": "S30",
+   "region": "R02",
+   "kind": "airport",
+   "size": "large",
+   "volume": 9317,
+   "n": 1351,
+   "est": -0.5135,
+   "se": 0.4693,
+   "post": -0.6911,
+   "truth": -0.5669,
+   "months_for_se_at_spread": 51.3918
+  },
+  {
+   "store_id": "S31",
+   "region": "R06",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 4489,
+   "n": 675,
+   "est": -1.5372,
+   "se": 0.7432,
+   "post": -0.6417,
+   "truth": -0.5857,
+   "months_for_se_at_spread": 128.8837
+  },
+  {
+   "store_id": "S32",
+   "region": "R02",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 5842,
+   "n": 839,
+   "est": -0.8508,
+   "se": 0.617,
+   "post": -0.6911,
+   "truth": -0.6715,
+   "months_for_se_at_spread": 88.823
+  },
+  {
+   "store_id": "S33",
+   "region": "R07",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 4108,
+   "n": 580,
+   "est": -0.7126,
+   "se": 0.9256,
+   "post": -0.5233,
+   "truth": -0.8345,
+   "months_for_se_at_spread": 199.8871
+  },
+  {
+   "store_id": "S34",
+   "region": "R11",
+   "kind": "airport",
+   "size": "small",
+   "volume": 2820,
+   "n": 411,
+   "est": -1.3122,
+   "se": 0.9843,
+   "post": -1.0253,
+   "truth": -0.7213,
+   "months_for_se_at_spread": 226.0788
+  },
+  {
+   "store_id": "S35",
+   "region": "R03",
+   "kind": "airport",
+   "size": "medium",
+   "volume": 6570,
+   "n": 971,
+   "est": -0.7255,
+   "se": 0.7283,
+   "post": -0.5536,
+   "truth": -0.7205,
+   "months_for_se_at_spread": 123.7517
+  },
+  {
+   "store_id": "S36",
+   "region": "R08",
+   "kind": "airport",
+   "size": "large",
+   "volume": 10505,
+   "n": 1532,
+   "est": -1.3546,
+   "se": 0.5739,
+   "post": -0.7189,
+   "truth": -0.8003,
+   "months_for_se_at_spread": 76.8595
+  },
+  {
+   "store_id": "S37",
+   "region": "R09",
+   "kind": "airport",
+   "size": "large",
+   "volume": 10361,
+   "n": 1563,
+   "est": -0.9853,
+   "se": 0.4788,
+   "post": -0.6763,
+   "truth": -0.7356,
+   "months_for_se_at_spread": 53.4931
+  },
+  {
+   "store_id": "S38",
+   "region": "R10",
+   "kind": "airport",
+   "size": "large",
+   "volume": 15359,
+   "n": 2195,
+   "est": -0.832,
+   "se": 0.3504,
+   "post": -0.6744,
+   "truth": -0.6207,
+   "months_for_se_at_spread": 28.6439
+  },
+  {
+   "store_id": "S39",
+   "region": "R03",
+   "kind": "airport",
+   "size": "large",
+   "volume": 12325,
+   "n": 1778,
+   "est": -0.4693,
+   "se": 0.493,
+   "post": -0.5536,
+   "truth": -0.6608,
+   "months_for_se_at_spread": 56.7049
+  },
+  {
+   "store_id": "S40",
+   "region": "R03",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 691,
+   "n": 102,
+   "est": -0.6209,
+   "se": 1.7424,
+   "post": -0.5536,
+   "truth": -0.8372,
+   "months_for_se_at_spread": 708.3652
+  },
+  {
+   "store_id": "S41",
+   "region": "R03",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 482,
+   "n": 64,
+   "est": 0.6507,
+   "se": 2.0388,
+   "post": -0.5536,
+   "truth": -0.5145,
+   "months_for_se_at_spread": 969.8873
+  },
+  {
+   "store_id": "S42",
+   "region": "R01",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1899,
+   "n": 276,
+   "est": -1.0179,
+   "se": 1.1056,
+   "post": -0.6348,
+   "truth": -0.7132,
+   "months_for_se_at_spread": 285.2133
+  },
+  {
+   "store_id": "S43",
+   "region": "R06",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1049,
+   "n": 159,
+   "est": -2.7329,
+   "se": 1.6809,
+   "post": -0.6417,
+   "truth": -0.9544,
+   "months_for_se_at_spread": 659.2847
+  },
+  {
+   "store_id": "S44",
+   "region": "R10",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1670,
+   "n": 252,
+   "est": -2.4513,
+   "se": 1.2091,
+   "post": -0.6744,
+   "truth": -0.9438,
+   "months_for_se_at_spread": 341.1012
+  },
+  {
+   "store_id": "S45",
+   "region": "R01",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 370,
+   "n": 54,
+   "est": -0.6973,
+   "se": 1.5984,
+   "post": -0.6348,
+   "truth": -0.697,
+   "months_for_se_at_spread": 596.1116
+  },
+  {
+   "store_id": "S46",
+   "region": "R08",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1313,
+   "n": 203,
+   "est": -1.6872,
+   "se": 1.5384,
+   "post": -0.7189,
+   "truth": -1.1051,
+   "months_for_se_at_spread": 552.1945
+  },
+  {
+   "store_id": "S47",
+   "region": "R00",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 639,
+   "n": 86,
+   "est": 1.5843,
+   "se": 2.3399,
+   "post": -0.5998,
+   "truth": -0.8144,
+   "months_for_se_at_spread": 1277.5758
+  },
+  {
+   "store_id": "S48",
+   "region": "R07",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1180,
+   "n": 160,
+   "est": -0.8214,
+   "se": 1.5922,
+   "post": -0.5233,
+   "truth": -0.7778,
+   "months_for_se_at_spread": 591.5469
+  },
+  {
+   "store_id": "S49",
+   "region": "R05",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 928,
+   "n": 123,
+   "est": -3.0939,
+   "se": 2.4238,
+   "post": -0.8962,
+   "truth": -0.748,
+   "months_for_se_at_spread": 1370.8158
+  },
+  {
+   "store_id": "S50",
+   "region": "R06",
+   "kind": "downtown",
+   "size": "medium",
+   "volume": 4687,
+   "n": 673,
+   "est": -0.2759,
+   "se": 0.7731,
+   "post": -0.6417,
+   "truth": -0.8082,
+   "months_for_se_at_spread": 139.4692
+  },
+  {
+   "store_id": "S51",
+   "region": "R00",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1286,
+   "n": 188,
+   "est": -0.7571,
+   "se": 1.4688,
+   "post": -0.5998,
+   "truth": -0.8461,
+   "months_for_se_at_spread": 503.4118
+  },
+  {
+   "store_id": "S52",
+   "region": "R07",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 669,
+   "n": 94,
+   "est": 1.9576,
+   "se": 1.7027,
+   "post": -0.5233,
+   "truth": -0.6717,
+   "months_for_se_at_spread": 676.5003
+  },
+  {
+   "store_id": "S53",
+   "region": "R08",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 997,
+   "n": 153,
+   "est": -0.797,
+   "se": 2.0202,
+   "post": -0.7189,
+   "truth": -1.0624,
+   "months_for_se_at_spread": 952.2486
+  },
+  {
+   "store_id": "S54",
+   "region": "R04",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1158,
+   "n": 172,
+   "est": 0.7175,
+   "se": 1.5146,
+   "post": -0.7325,
+   "truth": -0.6826,
+   "months_for_se_at_spread": 535.262
+  },
+  {
+   "store_id": "S55",
+   "region": "R10",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 584,
+   "n": 82,
+   "est": -0.2139,
+   "se": 2.5961,
+   "post": -0.6744,
+   "truth": -0.8396,
+   "months_for_se_at_spread": 1572.6209
+  },
+  {
+   "store_id": "S56",
+   "region": "R07",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1052,
+   "n": 154,
+   "est": 0.8903,
+   "se": 1.7187,
+   "post": -0.5233,
+   "truth": -0.8237,
+   "months_for_se_at_spread": 689.2556
+  },
+  {
+   "store_id": "S57",
+   "region": "R00",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 1257,
+   "n": 179,
+   "est": -0.9506,
+   "se": 1.4939,
+   "post": -0.5998,
+   "truth": -0.7503,
+   "months_for_se_at_spread": 520.7153
+  },
+  {
+   "store_id": "S58",
+   "region": "R11",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 828,
+   "n": 125,
+   "est": -1.8946,
+   "se": 1.4614,
+   "post": -1.0253,
+   "truth": -1.3433,
+   "months_for_se_at_spread": 498.3628
+  },
+  {
+   "store_id": "S59",
+   "region": "R08",
+   "kind": "downtown",
+   "size": "small",
+   "volume": 472,
+   "n": 66,
+   "est": 1.3672,
+   "se": 3.0166,
+   "post": -0.7189,
+   "truth": -1.223,
+   "months_for_se_at_spread": 2123.3538
+  }
+ ],
+ "scoreboard": [
+  {
+   "method": "no pooling",
+   "size": "small",
+   "rmse": 1.3823,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "no pooling",
+   "size": "medium",
+   "rmse": 0.7078,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "no pooling",
+   "size": "large",
+   "rmse": 0.4165,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "no pooling",
+   "size": "all",
+   "rmse": 0.9283,
+   "missing": 0,
+   "stores": 60
+  },
+  {
+   "method": "complete pooling",
+   "size": "small",
+   "rmse": 0.2463,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "complete pooling",
+   "size": "medium",
+   "rmse": 0.1201,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "complete pooling",
+   "size": "large",
+   "rmse": 0.1116,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "complete pooling",
+   "size": "all",
+   "rmse": 0.1708,
+   "missing": 0,
+   "stores": 60
+  },
+  {
+   "method": "partial pooling (region)",
+   "size": "small",
+   "rmse": 0.2584,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "partial pooling (region)",
+   "size": "medium",
+   "rmse": 0.1504,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "partial pooling (region)",
+   "size": "large",
+   "rmse": 0.1643,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "partial pooling (region)",
+   "size": "all",
+   "rmse": 0.1969,
+   "missing": 0,
+   "stores": 60
+  },
+  {
+   "method": "partial pooling (kind and size)",
+   "size": "small",
+   "rmse": 0.2077,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "partial pooling (kind and size)",
+   "size": "medium",
+   "rmse": 0.2467,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "partial pooling (kind and size)",
+   "size": "large",
+   "rmse": 0.1394,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "partial pooling (kind and size)",
+   "size": "all",
+   "rmse": 0.2028,
+   "missing": 0,
+   "stores": 60
+  },
+  {
+   "method": "prior -0.5, sd 0.1",
+   "size": "small",
+   "rmse": 0.3097,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -0.5, sd 0.1",
+   "size": "medium",
+   "rmse": 0.1811,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -0.5, sd 0.1",
+   "size": "large",
+   "rmse": 0.171,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -0.5, sd 0.1",
+   "size": "all",
+   "rmse": 0.2295,
+   "missing": 0,
+   "stores": 60
+  },
+  {
+   "method": "prior -1.5, sd 0.1",
+   "size": "small",
+   "rmse": 0.2024,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -1.5, sd 0.1",
+   "size": "medium",
+   "rmse": 0.2378,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -1.5, sd 0.1",
+   "size": "large",
+   "rmse": 0.289,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -1.5, sd 0.1",
+   "size": "all",
+   "rmse": 0.2457,
+   "missing": 0,
+   "stores": 60
+  },
+  {
+   "method": "prior -0.7, sd 0.3",
+   "size": "small",
+   "rmse": 0.2582,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -0.7, sd 0.3",
+   "size": "medium",
+   "rmse": 0.1503,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -0.7, sd 0.3",
+   "size": "large",
+   "rmse": 0.1643,
+   "missing": 0,
+   "stores": 20
+  },
+  {
+   "method": "prior -0.7, sd 0.3",
+   "size": "all",
+   "rmse": 0.1969,
+   "missing": 0,
+   "stores": 60
+  }
+ ],
+ "models": [
+  {
+   "model": "logit, few variables",
+   "log_loss": 0.6656,
+   "log_loss_small": 0.6588,
+   "elasticity": -1.2331,
+   "parameters": 7
+  },
+  {
+   "model": "logit + store rate, raw",
+   "log_loss": 0.6584,
+   "log_loss_small": 0.6596,
+   "elasticity": -1.1007,
+   "parameters": 8
+  },
+  {
+   "model": "logit + store rate, shrunk",
+   "log_loss": 0.6583,
+   "log_loss_small": 0.6588,
+   "elasticity": -1.0948,
+   "parameters": 8
+  },
+  {
+   "model": "gradient boosting, all variables",
+   "log_loss": 0.6566,
+   "log_loss_small": 0.6557,
+   "elasticity": -0.7372,
+   "parameters": 3441
+  }
+ ],
+ "forecast": [
+  {
+   "size": "small",
+   "model": "store history only",
+   "wape": 0.3072
+  },
+  {
+   "size": "small",
+   "model": "store history + public series",
+   "wape": 0.3027
+  },
+  {
+   "size": "medium",
+   "model": "store history only",
+   "wape": 0.1506
+  },
+  {
+   "size": "medium",
+   "model": "store history + public series",
+   "wape": 0.1397
+  },
+  {
+   "size": "large",
+   "model": "store history only",
+   "wape": 0.1119
+  },
+  {
+   "size": "large",
+   "model": "store history + public series",
+   "wape": 0.0967
+  },
+  {
+   "size": "all",
+   "model": "store history only",
+   "wape": 0.1323
+  },
+  {
+   "size": "all",
+   "model": "store history + public series",
+   "wape": 0.1188
+  }
+ ]
+}

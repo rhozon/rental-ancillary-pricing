@@ -1,0 +1,404 @@
+{
+ "diagnosis": {
+  "offers_pre": 368241,
+  "store_class_cells": 300,
+  "cells_with_one_ldw_price": 300,
+  "distinct_ratio_cells": 75550,
+  "ratio_p10_p50_p90": [
+   0.2574,
+   0.3077,
+   0.3739
+  ]
+ },
+ "scoreboard": [
+  {
+   "addon": "ldw",
+   "method": "Naive regression on history",
+   "estimate": -1.3038,
+   "se": 0.0236,
+   "truth": -0.6882,
+   "first_stage_F": null,
+   "n": 368241
+  },
+  {
+   "addon": "ldw",
+   "method": "Discontinuity at utilisation steps",
+   "estimate": -0.7516,
+   "se": 0.0862,
+   "truth": -0.6898,
+   "first_stage_F": null,
+   "n": 209026
+  },
+  {
+   "addon": "ldw",
+   "method": "Instrument: rental price index",
+   "estimate": -0.3264,
+   "se": 0.2709,
+   "truth": -0.6882,
+   "first_stage_F": 274.5134,
+   "n": 368241
+  },
+  {
+   "addon": "ldw",
+   "method": "Instrument: rental price index, without spring 2024",
+   "estimate": -0.7332,
+   "se": 0.0598,
+   "truth": -0.6882,
+   "first_stage_F": 3938.117,
+   "n": 326041
+  },
+  {
+   "addon": "ldw",
+   "method": "Instrument: other stores' rates in the region",
+   "estimate": -1.528,
+   "se": 0.233,
+   "truth": -0.6882,
+   "first_stage_F": 1881.0294,
+   "n": 368241
+  },
+  {
+   "addon": "ldw",
+   "method": "A/B test",
+   "estimate": -0.7014,
+   "se": 0.0763,
+   "truth": -0.7028,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "ldw",
+   "method": "A/B test with CUPED",
+   "estimate": -0.705,
+   "se": 0.0754,
+   "truth": -0.7028,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "ldw",
+   "method": "A/B test with covariates",
+   "estimate": -0.6888,
+   "se": 0.0747,
+   "truth": -0.7028,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "sli",
+   "method": "Naive regression on history",
+   "estimate": -1.681,
+   "se": 0.0507,
+   "truth": -0.724,
+   "first_stage_F": null,
+   "n": 368241
+  },
+  {
+   "addon": "sli",
+   "method": "Discontinuity at utilisation steps",
+   "estimate": -0.6722,
+   "se": 0.1532,
+   "truth": -0.7238,
+   "first_stage_F": null,
+   "n": 209026
+  },
+  {
+   "addon": "sli",
+   "method": "Instrument: rental price index",
+   "estimate": -0.0184,
+   "se": 0.5141,
+   "truth": -0.724,
+   "first_stage_F": 274.5134,
+   "n": 368241
+  },
+  {
+   "addon": "sli",
+   "method": "Instrument: rental price index, without spring 2024",
+   "estimate": -0.7524,
+   "se": 0.0891,
+   "truth": -0.724,
+   "first_stage_F": 3938.117,
+   "n": 326041
+  },
+  {
+   "addon": "sli",
+   "method": "Instrument: other stores' rates in the region",
+   "estimate": -2.0776,
+   "se": 0.4288,
+   "truth": -0.724,
+   "first_stage_F": 1881.0294,
+   "n": 368241
+  },
+  {
+   "addon": "sli",
+   "method": "A/B test",
+   "estimate": -0.5385,
+   "se": 0.1316,
+   "truth": -0.717,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "sli",
+   "method": "A/B test with CUPED",
+   "estimate": -0.5331,
+   "se": 0.1308,
+   "truth": -0.717,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "sli",
+   "method": "A/B test with covariates",
+   "estimate": -0.5451,
+   "se": 0.1296,
+   "truth": -0.717,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "fuel",
+   "method": "Naive regression on history",
+   "estimate": -2.9378,
+   "se": 0.0839,
+   "truth": -1.7123,
+   "first_stage_F": null,
+   "n": 368241
+  },
+  {
+   "addon": "fuel",
+   "method": "A/B test",
+   "estimate": -1.5628,
+   "se": 0.1465,
+   "truth": -1.8013,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "fuel",
+   "method": "A/B test with CUPED",
+   "estimate": -1.5309,
+   "se": 0.1452,
+   "truth": -1.8013,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "fuel",
+   "method": "A/B test with covariates",
+   "estimate": -1.5129,
+   "se": 0.1443,
+   "truth": -1.8013,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "rsa",
+   "method": "A/B test",
+   "estimate": -1.2896,
+   "se": 0.165,
+   "truth": -1.1814,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "rsa",
+   "method": "A/B test with CUPED",
+   "estimate": -1.2825,
+   "se": 0.1644,
+   "truth": -1.1814,
+   "first_stage_F": null,
+   "n": 62879
+  },
+  {
+   "addon": "rsa",
+   "method": "A/B test with covariates",
+   "estimate": -1.2837,
+   "se": 0.164,
+   "truth": -1.1814,
+   "first_stage_F": null,
+   "n": 62879
+  }
+ ],
+ "ratio_bins": {
+  "ldw": [
+   {
+    "x": 0.2455,
+    "take": 0.6188,
+    "n": 36825
+   },
+   {
+    "x": 0.2659,
+    "take": 0.5866,
+    "n": 36826
+   },
+   {
+    "x": 0.2793,
+    "take": 0.5643,
+    "n": 36823
+   },
+   {
+    "x": 0.2908,
+    "take": 0.5419,
+    "n": 36825
+   },
+   {
+    "x": 0.3019,
+    "take": 0.5202,
+    "n": 36822
+   },
+   {
+    "x": 0.3136,
+    "take": 0.4852,
+    "n": 36825
+   },
+   {
+    "x": 0.3263,
+    "take": 0.4528,
+    "n": 36827
+   },
+   {
+    "x": 0.3412,
+    "take": 0.4204,
+    "n": 36822
+   },
+   {
+    "x": 0.3607,
+    "take": 0.3884,
+    "n": 36823
+   },
+   {
+    "x": 0.3939,
+    "take": 0.3339,
+    "n": 36823
+   }
+  ],
+  "rsa": [
+   {
+    "x": 8.99,
+    "take": 0.1665,
+    "n": 367835
+   },
+   {
+    "x": 9.99,
+    "take": 0.1108,
+    "n": 406
+   }
+  ]
+ },
+ "negative_control": [
+  {
+   "addon": "ldw",
+   "coef": 0.6405,
+   "se": 0.0116,
+   "basis": "ratio"
+  },
+  {
+   "addon": "sli",
+   "coef": 0.4141,
+   "se": 0.0125,
+   "basis": "ratio"
+  },
+  {
+   "addon": "fuel",
+   "coef": 0.3099,
+   "se": 0.0106,
+   "basis": "fuel"
+  },
+  {
+   "addon": "rsa",
+   "coef": 0.1777,
+   "se": 0.0055,
+   "basis": "absolute"
+  },
+  {
+   "addon": "seat",
+   "coef": 0.0316,
+   "se": 0.0028,
+   "basis": "absolute"
+  }
+ ],
+ "rd_parts": [
+  {
+   "cutoff": 0.7,
+   "jump_take": 0.0431,
+   "jump_logx": -0.1113,
+   "wald": -0.3869,
+   "se": 0.0596,
+   "mean_take": 0.4406,
+   "n": 107365
+  },
+  {
+   "cutoff": 0.85,
+   "jump_take": 0.0404,
+   "jump_logx": -0.1158,
+   "wald": -0.3488,
+   "se": 0.0597,
+   "mean_take": 0.5383,
+   "n": 101661
+  }
+ ],
+ "rd_balance": [
+  {
+   "cutoff": 0.7,
+   "variable": "corporate_code",
+   "jump": 0.021,
+   "se": 0.0056
+  },
+  {
+   "cutoff": 0.7,
+   "variable": "lead_days",
+   "jump": -0.7625,
+   "se": 0.3387
+  },
+  {
+   "cutoff": 0.7,
+   "variable": "length",
+   "jump": -0.0865,
+   "se": 0.0305
+  },
+  {
+   "cutoff": 0.85,
+   "variable": "corporate_code",
+   "jump": 0.0236,
+   "se": 0.0061
+  },
+  {
+   "cutoff": 0.85,
+   "variable": "lead_days",
+   "jump": -1.646,
+   "se": 0.3437
+  },
+  {
+   "cutoff": 0.85,
+   "variable": "length",
+   "jump": -0.1657,
+   "se": 0.0315
+  }
+ ],
+ "rd_bandwidths": [
+  {
+   "h": 0.03,
+   "elasticity": -0.6585,
+   "se": 0.1105
+  },
+  {
+   "h": 0.05,
+   "elasticity": -0.7516,
+   "se": 0.0862
+  },
+  {
+   "h": 0.08,
+   "elasticity": -0.7922,
+   "se": 0.0694
+  }
+ ],
+ "power": {
+  "days": 184,
+  "se_plain": 0.0763,
+  "se_adjusted": 0.0747,
+  "variance_saved": 0.0415,
+  "mde_plain": 0.2135,
+  "mde_adjusted": 0.209,
+  "days_for_se_0_1": 106.9906
+ }
+}

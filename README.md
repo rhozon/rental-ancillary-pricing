@@ -25,10 +25,40 @@ the market rate, fuel prices and weather; see `public/SOURCES.md`.
 - `anc/world.observe`: the tables an analyst would see, without the segment, the demand shocks or
   the take probabilities.
 
+## Results so far
+
+Elasticity of the damage waiver's take rate with respect to its own price (truth about -0.70):
+
+| Method | Estimate | Truth on its sample |
+|---|---|---|
+| Naive regression on history | -1.30 (0.02) | -0.69 |
+| Discontinuity at utilisation steps | -0.75 (0.09) | -0.69 |
+| Instrument: rental price index | -0.33 (0.27) | -0.69 |
+| Same, without spring 2024 | -0.73 (0.06) | -0.69 |
+| Instrument: other stores' rates in the region | -1.53 (0.23) | -0.69 |
+| A/B test, six months | -0.70 (0.08) | -0.70 |
+
+- `anc/identify.py` (section 5.1): 368 thousand offers before the test carry one damage-waiver
+  price per store and class (300 prices), but the price-to-rate ratio still moves from 0.26 to
+  0.37 because the rate moves. The naive slope doubles the response: busy days raise the rate
+  and bring customers keener on cover. The discontinuity and the A/B test land on the truth; the
+  rental price index works only once an unannounced spring-2024 surge is left out, and other
+  stores' rates fail because they share the same demand. Customer mix also shifts a little at
+  the steps (more corporate codes above them), which the discontinuity has to live with.
+- `anc/thin.py` (section 5.2): store estimates from the test have a median standard error of
+  0.71 against a true spread across stores of 0.16. Estimating each store alone misses by 0.93
+  on average; pooling to the region or to one number misses by 0.17 to 0.20. With this test the
+  data cannot tell stores apart, and a store-level price would be noise. Public series cut the
+  weekly booking forecast error from 13.2% to 11.9%, mostly at large stores; small stores stay
+  near 30%, the floor set by their own randomness.
+
+Numbers come from `results/s51.json` and `results/s52.json`.
+
 ## Run
 
 ```
 pip install -e ".[dev]"
 pytest
 python -m anc.world data
+python -m scripts.run_sections data
 ```
