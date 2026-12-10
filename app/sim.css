@@ -1,0 +1,37 @@
+#rap-app { max-width: 100%; overflow-x: hidden; margin: 1rem 0 2rem; }
+#rap-app .rap-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 1rem; }
+#rap-app .rap-tabs button { font: 500 .85rem 'Source Sans 3', sans-serif; padding: .45rem .8rem; border: 1px solid #1d4ed8;
+  background: transparent; color: #1d4ed8; border-radius: 999px; cursor: pointer; }
+#rap-app .rap-tabs button.on { background: #1d4ed8; color: #fff; }
+#rap-app .rap-ctls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem 1rem; margin-bottom: .8rem; }
+#rap-app .rap-ctl { display: flex; flex-direction: column; font-size: .82rem; gap: .2rem; min-width: 0; }
+#rap-app .rap-ctl span { font-weight: 600; }
+#rap-app .rap-ctl select, #rap-app .rap-ctl input { width: 100%; }
+#rap-app .rap-btns { display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 .8rem; align-items: center; }
+#rap-app .rap-btns button { font: 500 .85rem 'Source Sans 3', sans-serif; padding: .4rem .8rem; border: 1px solid #475569;
+  background: transparent; color: inherit; border-radius: 6px; cursor: pointer; }
+#rap-app .rap-btns button.main { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+#rap-app .rap-btns input[type=range] { flex: 1 1 160px; min-width: 0; }
+#rap-app .rap-clock { font: 600 .9rem 'IBM Plex Mono', monospace; }
+#rap-app .rap-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; margin: .6rem 0 1rem; }
+#rap-app .rap-card { border: 1px solid rgba(127,127,127,.3); border-radius: 8px; padding: .55rem .7rem; min-width: 0; }
+#rap-app .rap-card-l { font-size: .75rem; opacity: .8; }
+#rap-app .rap-card-v { font: 600 1.05rem 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+#rap-app .rap-card-s { font-size: .75rem; opacity: .8; }
+#rap-app .rap-stage { width: 100%; display: block; border: 1px solid rgba(127,127,127,.3); border-radius: 8px; }
+#rap-app .rap-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .78rem; margin: .4rem 0; }
+#rap-app .rap-legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; }
+#rap-app .rap-legend i.hollow { background: transparent !important; border: 2px solid; }
+#rap-app .rap-legend i.sq { border-radius: 2px; }
+#rap-app .rap-chart { position: relative; height: 320px; margin: .5rem 0 1rem; }
+#rap-app .rap-note { font-size: .82rem; opacity: .85; }
+#rap-app .rap-say { font-size: .9rem; border-left: 3px solid #1d4ed8; padding: .3rem .7rem; margin: .4rem 0 .9rem; }
+#rap-app h4 { font-size: .9rem; margin: .9rem 0 .3rem; }
+#rap-app .rap-table { width: 100%; border-collapse: collapse; font-size: .8rem; display: block; overflow-x: auto; margin-bottom: .6rem; }
+#rap-app .rap-table th, #rap-app .rap-table td { padding: .3rem .45rem; border-bottom: 1px solid rgba(127,127,127,.25); text-align: right; white-space: nowrap; }
+#rap-app .rap-table th { font-weight: 600; white-space: normal; vertical-align: bottom; }
+#rap-app .rap-table th:first-child, #rap-app .rap-table td:first-child { text-align: left; }
+#rap-app .rap-table tr.sel td { background: rgba(29,78,216,.08); }
+@media (max-width: 760px) { #rap-app .rap-chart { height: 280px; } }
+#rap-app .rap-note { font-size: .82rem; opacity: .85; margin: .3rem 0 .6rem; }
+#rap-app .rap-ctl input[type=checkbox] { width: auto; align-self: flex-start; }

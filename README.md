@@ -107,4 +107,12 @@ pip install -e ".[dev]"
 pytest
 python -m anc.world data
 python -m scripts.run_sections data 200   # 200 redrawn worlds for coverage, about 12 minutes
+python -m scripts.export_app data          # app/data.json for the page
 ```
+
+## App
+
+`app/` holds the page's interactive part: `core.js` (test length, booking-pace alarm, reading the
+profit curve; checked against Python in `tests/test_app.py`), `sim.js` (seven tabs, English and
+Portuguese) and `data.json`, written by `scripts/export_app.py` from `results/`. Open
+`app/index.html` through any static server; add `?lang=pt` for Portuguese.
