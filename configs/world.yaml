@@ -1,0 +1,93 @@
+# Synthetic world for the add-on pricing case.
+# Every number here is an assumption of the simulation, not an estimate from any company.
+
+seed: 20261210
+start: "2023-01-01"
+end: "2025-12-31"
+
+stores:
+  regions: 12
+  airport: 40
+  downtown: 20
+  # mean searches per day, log scale: exp(mu) is the median store
+  airport_log_size: {mu: 3.0, sd: 0.6}
+  downtown_log_size: {mu: 0.9, sd: 0.5}
+  level_sd: 0.06          # store price level around the market index
+  capacity_quantile: 0.8  # fleet sized so the 80th percentile day sits at 85% utilisation
+  capacity_util: 0.85
+
+demand:
+  month: [0.80, 0.82, 0.95, 1.00, 1.05, 1.20, 1.30, 1.25, 1.00, 0.95, 0.90, 1.05]
+  dow: [1.05, 0.95, 0.95, 1.00, 1.20, 1.00, 0.85]   # pickup day, Monday first
+  holiday: 1.40
+  holiday_window: 1.15    # two days either side
+  shock: {start: "2024-04-15", end: "2024-05-26", demand: 1.5, wtp: 0.4}
+
+segments:
+  business_share: {airport: 0.35, downtown: 0.15}
+  weekday_mult: 1.2
+  weekend_mult: 0.6
+  corporate_code: {business: 0.55, leisure: 0.02}
+  lead_mean: {business: 6, leisure: 30}
+  lead_max: 120
+  length_extra_mean: {business: 1.2, leisure: 3.5}
+  length_min: {business: 1, leisure: 2}
+  length_max: 28
+  child_seat_need: {business: 0.02, leisure: 0.18}
+
+classes:
+  names: [economy, compact, midsize, suv, luxury]
+  rate_mult: [1.00, 1.15, 1.35, 1.70, 2.60]
+  alpha: [0.0, -0.1, -0.3, -0.6, -1.6]     # taste for the class
+  tank_gal: [11, 12, 14, 18, 18]
+  car_value: [22000, 25000, 30000, 42000, 70000]
+  claim_rate: [0.0040, 0.0040, 0.0045, 0.0050, 0.0060]   # claims per rental day
+base_rate:
+  reference: 45.0
+  weekend: 1.08
+  noise_sd: 0.03
+  steps: [[0.70, 1.12], [0.85, 1.25]]   # utilisation threshold, multiplier
+  util_noise_sd: 0.08
+market:
+  trend_per_year: 0.03
+  season_amp: 0.04
+  ar_sd: 0.01
+gas:
+  level: 3.4
+  season_amp: 0.3
+  walk_sd: 0.05
+  floor: 2.8
+  cap: 4.6
+choice:
+  price_coef: {business: -1.2, leisure: -3.0}   # on log daily rate
+  outside: 0.6
+claims:
+  severity_shape: 2.0
+  severity_share: 0.06    # mean cost as share of car value
+  winter_mult: 1.3        # Dec to Feb
+  summer_mult: 0.9        # Jun to Aug
+  region_sd: 0.15
+
+# take probability = logistic(a[segment] + store intercept + slope[segment] * slope mult * log(x / x_ref) + kappa * demand z)
+# x is price / base daily rate for basis "ratio", price / fuel value for basis "fuel", and the price itself for basis "absolute"
+addons:
+  ldw:  {basis: ratio,    per_day: true,  ref: 0.30,  a: {business: 0.2,  leisure: -0.3}, slope: {business: -0.8, leisure: -1.8}}
+  sli:  {basis: ratio,    per_day: true,  ref: 0.20,  a: {business: -0.8, leisure: -1.4}, slope: {business: -0.7, leisure: -1.5}}
+  fuel: {basis: fuel,     per_day: false, ref: 1.10,  a: {business: -1.0, leisure: -1.6}, slope: {business: -2.0, leisure: -2.5}}
+  rsa:  {basis: absolute, per_day: true,  ref: 7.99,  a: {business: -1.5, leisure: -1.7}, slope: {business: -1.2, leisure: -1.6}}
+  seat: {basis: absolute, per_day: true,  ref: 13.99, a: {business: 1.0,  leisure: 1.0},  slope: {business: -0.8, leisure: -0.8}, need: true}
+addon_effects:
+  intercept_sd: 0.30       # half region, half store
+  slope_log_sd: 0.20
+  kappa: 0.25              # high-demand days bring buyers more willing to pay
+  price_noise_sd: 0.05     # spread of the historical fixed prices across stores
+abandon:
+  a: -2.6
+  slope: 4.0               # on (ldw + sli + rsa per day) / base rate
+  ref: 0.6
+
+experiment:
+  start: "2025-07-01"
+  factors: [0.90, 0.95, 1.05, 1.10]
+logging:
+  full_from: "2025-03-01"  # before this, only completed bookings were kept

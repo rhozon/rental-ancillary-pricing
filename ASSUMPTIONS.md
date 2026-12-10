@@ -1,0 +1,22 @@
+# Assumptions of the synthetic world
+
+Every number below is a choice of the simulation, set in `configs/world.yaml`.
+
+1. Take probability of an add-on is a logistic function of the log of a price index. For the
+   damage waiver and liability the index is the add-on price divided by the daily base rate, so
+   the same ratio gives the same take rate. For the fuel plan it is the price divided by the value
+   of a full tank, and for roadside assistance and the child seat it is the price itself. The
+   ratio rule therefore holds for two add-ons and fails for three.
+2. Leisure customers are more price sensitive than business customers. The segment is not
+   observed; lead time, day of week, rental length and a corporate code hint at it.
+3. Stores differ in taste and price sensitivity; half of that difference is shared by the region.
+4. The base rate follows a market index and steps up by 12% and 25% when forecast utilisation
+   passes 70% and 85%.
+5. Busy days bring customers more willing to buy add-ons. This makes a naive regression of take
+   rate on price biased.
+6. The customer may abandon at the add-on screen; the chance rises with the add-on total relative
+   to the base rate.
+7. A six-week demand shock in spring 2024 raises demand by 50% and willingness to pay; nothing in
+   the observed data announces it.
+8. Damage claims follow a Poisson count per rental day by car class, season and region, with
+   gamma-distributed cost proportional to the value of the car.

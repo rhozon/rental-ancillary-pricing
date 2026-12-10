@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rental-ancillary-pricing"
+version = "0.1.0"
+description = "Causal demand curves for car-rental add-ons when add-on prices never moved: repeated, thin, missing data and extrapolation, on a synthetic world with a known truth."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Rodrigo Hermont Ozon" }]
+dependencies = ["numpy>=1.26", "pandas>=2.1", "pyarrow>=14", "pyyaml>=6", "duckdb>=1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["anc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
